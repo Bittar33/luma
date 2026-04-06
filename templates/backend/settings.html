@@ -1,0 +1,214 @@
+{% extends 'backend/dashboard.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Settings" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <nav class="space-y-2">
+                <a href="{% url 'backend:dashboard' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <a href="{% url 'backend:settings' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                    <i class="fas fa-cog w-5"></i>
+                    <span class="sidebar-text">{% trans "Settings" %}</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+                <div>
+                    <h1 class="text-2xl font-bold gradient-text">{% trans "Platform Settings" %}</h1>
+                    <p class="text-gray-500 text-sm">{% trans "Configure platform settings" %}</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="px-6 pb-8">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- General Settings -->
+                <div class="glass rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold gradient-text mb-6">{% trans "General Settings" %}</h3>
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Site Name" %}</label>
+                                <input type="text" value="Luma" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Site Email" %}</label>
+                                <input type="email" value="info@luma.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Site Description" %}</label>
+                            <textarea rows="3" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">{% trans "Discover the best businesses in your area" %}</textarea>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="maintenance_mode" class="w-5 h-5 text-indigo-600 rounded">
+                            <label for="maintenance_mode" class="text-sm font-semibold text-gray-700">{% trans "Maintenance Mode" %}</label>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="registration_enabled" checked class="w-5 h-5 text-indigo-600 rounded">
+                            <label for="registration_enabled" class="text-sm font-semibold text-gray-700">{% trans "Enable User Registration" %}</label>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- International Settings -->
+                <div class="glass rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold gradient-text mb-6">{% trans "International Settings" %}</h3>
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Default Language" %}</label>
+                            <select class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="en" selected>English</option>
+                                <option value="zh-hans">Chinese (Simplified)</option>
+                                <option value="ru">Russian</option>
+                                <option value="ja">Japanese</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Available Languages" %}</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl cursor-pointer">
+                                    <input type="checkbox" checked class="w-5 h-5 text-indigo-600 rounded">
+                                    <span>English</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl cursor-pointer">
+                                    <input type="checkbox" checked class="w-5 h-5 text-indigo-600 rounded">
+                                    <span>Chinese (Simplified)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl cursor-pointer">
+                                    <input type="checkbox" checked class="w-5 h-5 text-indigo-600 rounded">
+                                    <span>Russian</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl cursor-pointer">
+                                    <input type="checkbox" checked class="w-5 h-5 text-indigo-600 rounded">
+                                    <span>Japanese</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Default Currency" %}</label>
+                            <select class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="USD" selected>USD ($)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="RUB">RUB (₽)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="EUR">EUR (€)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Business Settings -->
+                <div class="glass rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold gradient-text mb-6">{% trans "Business Settings" %}</h3>
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Minimum Rating" %}</label>
+                                <input type="number" value="3" min="1" max="5" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Reviews per Page" %}</label>
+                                <input type="number" value="10" min="5" max="50" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="auto_approve" class="w-5 h-5 text-indigo-600 rounded">
+                            <label for="auto_approve" class="text-sm font-semibold text-gray-700">{% trans "Auto-approve Businesses" %}</label>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="require_verification" checked class="w-5 h-5 text-indigo-600 rounded">
+                            <label for="require_verification" class="text-sm font-semibold text-gray-700">{% trans "Require Business Verification" %}</label>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Email Settings -->
+                <div class="glass rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold gradient-text mb-6">{% trans "Email Settings" %}</h3>
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "SMTP Host" %}</label>
+                            <input type="text" placeholder="smtp.gmail.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "SMTP Port" %}</label>
+                                <input type="number" value="587" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "SMTP Username" %}</label>
+                                <input type="text" placeholder="your-email@gmail.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "SMTP Password" %}</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="use_tls" checked class="w-5 h-5 text-indigo-600 rounded">
+                            <label for="use_tls" class="text-sm font-semibold text-gray-700">{% trans "Use TLS" %}</label>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Save Button -->
+                <div class="flex justify-end space-x-4">
+                    <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
+                        {% trans "Cancel" %}
+                    </button>
+                    <button type="submit" class="px-6 py-3 gradient-primary text-white rounded-xl font-semibold hover:scale-105 transition-transform shadow-lg shadow-indigo-500/30">
+                        {% trans "Save Settings" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

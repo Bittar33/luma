@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Profile" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="max-w-4xl lg:max-w-6xl mx-auto">
+        <!-- Profile Header -->
+        <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl slide-up mb-6 sm:mb-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-6 lg:space-x-8">
+                <!-- Profile Picture -->
+                <div class="relative">
+                    <div class="w-24 h-24 sm:w-32 sm:h-32 gradient-primary rounded-full flex items-center justify-center shadow-lg hover-scale">
+                        <i class="fas fa-user text-white text-3xl sm:text-5xl"></i>
+                    </div>
+                    <button class="absolute bottom-0 right-0 w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-slate-100 transition-colors">
+                        <i class="fas fa-camera text-indigo-600 text-sm sm:text-base"></i>
+                    </button>
+                </div>
+
+                <!-- User Info -->
+                <div class="flex-1 text-center md:text-left w-full">
+                    <h1 class="text-2xl sm:text-3xl font-bold gradient-text mb-2">{{ user.username }}</h1>
+                    <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">{% trans "Member since" %} {{ user.date_joined|date:"F Y" }}</p>
+                    
+                    {% if user.is_business_owner %}
+                        <div class="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm sm:text-base">
+                            <i class="fas fa-store text-sm sm:text-base"></i>
+                            <span class="font-semibold">{% trans "Business Owner" %}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Edit Button -->
+                <button class="w-full md:w-auto px-4 sm:px-6 py-2 sm:py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple shadow-lg text-sm sm:text-base">
+                    <i class="fas fa-edit mr-2"></i>
+                    {% trans "Edit Profile" %}
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Sections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Account Info -->
+            <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl slide-up" style="animation-delay: 0.1s;">
+                <div class="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-primary rounded-xl flex items-center justify-center">
+                        <i class="fas fa-user-circle text-white text-lg sm:text-xl"></i>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold gradient-text">{% trans "Account Information" %}</h2>
+                </div>
+                
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="flex justify-between items-center py-2 sm:py-3 border-b border-slate-200">
+                        <span class="text-xs sm:text-sm text-gray-600">{% trans "Username" %}</span>
+                        <span class="text-sm sm:text-base font-semibold">{{ user.username }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 sm:py-3 border-b border-slate-200">
+                        <span class="text-xs sm:text-sm text-gray-600">{% trans "Email" %}</span>
+                        <span class="text-sm sm:text-base font-semibold">{{ user.email|default:"Not set" }}</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 sm:py-3">
+                        <span class="text-xs sm:text-sm text-gray-600">{% trans "Status" %}</span>
+                        <span class="px-2 sm:px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs sm:text-sm font-semibold">
+                            {% trans "Active" %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl slide-up" style="animation-delay: 0.2s;">
+                <div class="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-primary rounded-xl flex items-center justify-center">
+                        <i class="fas fa-bolt text-white text-lg sm:text-xl"></i>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold gradient-text">{% trans "Quick Actions" %}</h2>
+                </div>
+                
+                <div class="space-y-2 sm:space-y-3">
+                    <a href="#" class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-all hover-scale">
+                        <i class="fas fa-key text-indigo-600 text-sm sm:text-base"></i>
+                        <span class="text-sm sm:text-base font-semibold">{% trans "Change Password" %}</span>
+                        <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm sm:text-base"></i>
+                    </a>
+                    
+                    {% if user.is_business_owner %}
+                    <a href="{% url 'business_dashboard' %}" class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-all hover-scale">
+                        <i class="fas fa-store text-indigo-600 text-sm sm:text-base"></i>
+                        <span class="text-sm sm:text-base font-semibold">{% trans "Business Dashboard" %}</span>
+                        <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm sm:text-base"></i>
+                    </a>
+                    {% endif %}
+                    
+                    <a href="#" class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-all hover-scale">
+                        <i class="fas fa-history text-indigo-600 text-sm sm:text-base"></i>
+                        <span class="text-sm sm:text-base font-semibold">{% trans "Activity History" %}</span>
+                        <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm sm:text-base"></i>
+                    </a>
+                    
+                    <a href="#" class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-all hover-scale">
+                        <i class="fas fa-cog text-indigo-600 text-sm sm:text-base"></i>
+                        <span class="text-sm sm:text-base font-semibold">{% trans "Settings" %}</span>
+                        <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm sm:text-base"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl slide-up mt-6 sm:mt-8" style="animation-delay: 0.3s;">
+            <div class="flex items-center space-x-3 mb-4 sm:mb-6">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-clock text-white text-lg sm:text-xl"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold gradient-text">{% trans "Recent Activity" %}</h2>
+            </div>
+            
+            <div class="text-center py-8 sm:py-12 text-gray-500">
+                <i class="fas fa-inbox text-3xl sm:text-4xl mb-3 sm:mb-4"></i>
+                <p class="text-sm sm:text-base">{% trans "No recent activity to display" %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

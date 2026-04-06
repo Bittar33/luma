@@ -1,0 +1,48 @@
+{% extends 'unfold/layouts/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-2xl font-semibold text-gray-900">{% trans "Tableau de Bord Luma" %}</h1>
+        <p class="mt-2 text-sm text-gray-701">{% trans "Bienvenue dans l'administration simplified de votre plateforme." %}</p>
+    </div>
+
+    <!-- Statistics Grid -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Users Stat -->
+        <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow-sm sm:p-6 border border-gray-100 hover:shadow-md transition-shadow">
+            <dt class="truncate text-sm font-medium text-gray-500">{% trans "Utilisateurs Totaux" %}</dt>
+            <dd class="mt-1 text-3xl font-semibold tracking-tight text-indigo-600">{{ stats.users_count }}</dd>
+        </div>
+
+        <!-- Businesses Stat -->
+        <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow-sm sm:p-6 border border-gray-100 hover:shadow-md transition-shadow">
+            <dt class="truncate text-sm font-medium text-gray-500">{% trans "Établissements" %}</dt>
+            <dd class="mt-1 text-3xl font-semibold tracking-tight text-emerald-600">{{ stats.businesses_count }}</dd>
+        </div>
+
+        <!-- Reviews Stat -->
+        <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow-sm sm:p-6 border border-gray-100 hover:shadow-md transition-shadow">
+            <dt class="truncate text-sm font-medium text-gray-500">{% trans "Avis Clients" %}</dt>
+            <dd class="mt-1 text-3xl font-semibold tracking-tight text-amber-600">{{ stats.reviews_count }}</dd>
+        </div>
+
+        <!-- Categories Stat -->
+        <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow-sm sm:p-6 border border-gray-100 hover:shadow-md transition-shadow">
+            <dt class="truncate text-sm font-medium text-gray-500">{% trans "Catégories" %}</dt>
+            <dd class="mt-1 text-3xl font-semibold tracking-tight text-rose-600">{{ stats.categories_count }}</dd>
+        </div>
+    </div>
+
+    <!-- Quick Actions or Recent Activity could go here -->
+    <div class="mt-8">
+        <div class="rounded-lg bg-indigo-50 p-6 border border-indigo-100">
+            <h2 class="text-lg font-medium text-indigo-900">{% trans "Besoin d'aide ?" %}</h2>
+            <p class="mt-2 text-sm text-indigo-700">
+                {% trans "Utilisez le menu latéral pour gérer vos utilisateurs, vos commerces et les avis clients. Chaque section a été simplifiée pour une meilleure maniabilité." %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

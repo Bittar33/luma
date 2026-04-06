@@ -1,0 +1,225 @@
+{% extends 'backend/dashboard.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Users Management" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="space-y-2">
+                <a href="{% url 'backend:dashboard' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('usersSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="sidebar-text">{% trans "Users" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="usersArrow"></i>
+                    </button>
+                    <div id="usersSubmenu" class="sidebar-submenu ml-8 mt-2 space-y-1">
+                        <a href="{% url 'backend:users' %}" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+                            {% trans "All Users" %}
+                        </a>
+                        <a href="{% url 'backend:user_create' %}" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Add User" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Other menu items... -->
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">{% trans "Users Management" %}</h1>
+                        <p class="text-gray-500 text-sm">{% trans "Manage all platform users" %}</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 gradient-primary text-white rounded-xl font-semibold hover:scale-105 transition-transform">
+                        <i class="fas fa-plus mr-2"></i>{% trans "Add User" %}
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="px-6 pb-8">
+            <!-- Filters -->
+            <div class="glass rounded-2xl p-6 shadow-lg mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Search" %}</label>
+                        <input type="text" placeholder="{% trans 'Search by name or email...' %}" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Role" %}</label>
+                        <select class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">{% trans "All Roles" %}</option>
+                            <option value="user">{% trans "User" %}</option>
+                            <option value="business_owner">{% trans "Business Owner" %}</option>
+                            <option value="admin">{% trans "Admin" %}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Status" %}</label>
+                        <select class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">{% trans "All Status" %}</option>
+                            <option value="active">{% trans "Active" %}</option>
+                            <option value="inactive">{% trans "Inactive" %}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Date Range" %}</label>
+                        <input type="date" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Users Table -->
+            <div class="glass rounded-2xl p-6 shadow-lg">
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-3 text-left rounded-tl-xl">
+                                    <input type="checkbox" class="rounded">
+                                </th>
+                                <th class="px-6 py-3 text-left">{% trans "User" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Email" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Role" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Status" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Joined" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Last Active" %}</th>
+                                <th class="px-6 py-3 text-center rounded-tr-xl">{% trans "Actions" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="border-b border-slate-100">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="rounded">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <div>
+                                            <span class="font-semibold">{{ user.username }}</span>
+                                            {% if user.is_business_owner %}
+                                            <span class="block text-xs text-gray-500">{% trans "Business Owner" %}</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">{{ user.email|default:"-" }}</td>
+                                <td class="px-6 py-4">
+                                    {% if user.is_superuser %}
+                                        <span class="badge badge-danger">{% trans "Admin" %}</span>
+                                    {% elif user.is_business_owner %}
+                                        <span class="badge badge-warning">{% trans "Business Owner" %}</span>
+                                    {% else %}
+                                        <span class="badge badge-info">{% trans "User" %}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4">
+                                    {% if user.is_active %}
+                                        <span class="badge badge-success">{% trans "Active" %}</span>
+                                    {% else %}
+                                        <span class="badge badge-danger">{% trans "Inactive" %}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">{{ user.date_joined|date:"M d, Y" }}</td>
+                                <td class="px-6 py-4 text-gray-600">{{ user.last_login|date:"M d, Y"|default:"-" }}</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <button class="action-btn p-2 rounded-lg hover:bg-blue-50 text-blue-600" title="{% trans 'View' %}">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600" title="{% trans 'Edit' %}">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-yellow-50 text-yellow-600" title="{% trans 'Reset Password' %}">
+                                            <i class="fas fa-key"></i>
+                                        </button>
+                                        {% if not user.is_superuser %}
+                                        <button class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600" title="{% trans 'Delete' %}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="px-6 py-12 text-center text-gray-500">
+                                    <i class="fas fa-users text-4xl mb-4"></i>
+                                    <p>{% trans "No users found" %}</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Bulk Actions & Pagination -->
+                <div class="flex flex-col sm:flex-row items-center justify-between mt-6 gap-4">
+                    <div class="flex items-center space-x-3">
+                        <select class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">{% trans "Bulk Actions" %}</option>
+                            <option value="activate">{% trans "Activate" %}</option>
+                            <option value="deactivate">{% trans "Deactivate" %}</option>
+                            <option value="delete">{% trans "Delete" %}</option>
+                        </select>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors">
+                            {% trans "Apply" %}
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-50">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white">1</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">3</button>
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

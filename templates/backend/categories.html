@@ -1,0 +1,123 @@
+{% extends 'backend/dashboard.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Categories Management" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <nav class="space-y-2">
+                <a href="{% url 'backend:dashboard' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('businessesSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-store w-5"></i>
+                            <span class="sidebar-text">{% trans "Businesses" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="businessesArrow"></i>
+                    </button>
+                    <div id="businessesSubmenu" class="sidebar-submenu ml-8 mt-2 space-y-1">
+                        <a href="{% url 'backend:businesses' %}" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "All Businesses" %}
+                        </a>
+                        <a href="{% url 'backend:business_pending' %}" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Pending Approval" %}
+                        </a>
+                        <a href="{% url 'backend:categories' %}" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+                            {% trans "Categories" %}
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">{% trans "Categories Management" %}</h1>
+                        <p class="text-gray-500 text-sm">{% trans "Manage business categories" %}</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 gradient-primary text-white rounded-xl font-semibold hover:scale-105 transition-transform">
+                        <i class="fas fa-plus mr-2"></i>{% trans "Add Category" %}
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="px-6 pb-8">
+            <!-- Categories Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {% for category in categories %}
+                <div class="glass rounded-2xl p-6 shadow-lg hover:scale-105 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tag text-white text-xl"></i>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">{{ category.name }}</h3>
+                    <p class="text-gray-500 text-sm mb-4">{{ category.description|default:"No description" }}</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-500">
+                            <i class="fas fa-store mr-1"></i>
+                            {{ category.business_set.count }} {% trans "businesses" %}
+                        </span>
+                        {% if category.is_active %}
+                            <span class="badge badge-success">{% trans "Active" %}</span>
+                        {% else %}
+                            <span class="badge badge-danger">{% trans "Inactive" %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-full text-center py-12 text-gray-500">
+                    <i class="fas fa-tags text-4xl mb-4"></i>
+                    <p>{% trans "No categories found" %}</p>
+                </div>
+                {% endfor %}
+                
+                <!-- Add Category Card -->
+                <div class="glass rounded-2xl p-6 shadow-lg border-2 border-dashed border-slate-300 hover:border-indigo-400 transition-colors cursor-pointer flex flex-col items-center justify-center min-h-[200px]">
+                    <i class="fas fa-plus text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-500 font-semibold">{% trans "Add Category" %}</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

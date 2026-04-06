@@ -1,0 +1,590 @@
+# Russian translation for Luma
+# Copyright (C) 2024 Luma Platform
+# This file is distributed under the same license as the Luma package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Luma 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: Luma Team <team@luma.com>\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Common translations
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "Business"
+msgstr "Бизнес"
+
+msgid "Businesses"
+msgstr "Бизнесы"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Rating"
+msgstr "Рейтинг"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Website"
+msgstr "Веб-сайт"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Sort"
+msgstr "Сортировка"
+
+msgid "View Details"
+msgstr "Подробности"
+
+msgid "Contact"
+msgstr "Контакт"
+
+msgid "Directions"
+msgstr "Маршрут"
+
+msgid "Share"
+msgstr "Поделиться"
+
+msgid "Favorite"
+msgstr "Избранное"
+
+msgid "Add Review"
+msgstr "Добавить отзыв"
+
+msgid "Photos"
+msgstr "Фотографии"
+
+msgid "Hours"
+msgstr "Часы работы"
+
+msgid "Closed"
+msgstr "Закрыто"
+
+msgid "Open"
+msgstr "Открыто"
+
+msgid "Price Range"
+msgstr "Ценовой диапазон"
+
+msgid "Features"
+msgstr "Особенности"
+
+msgid "Services"
+msgstr "Услуги"
+
+msgid "Products"
+msgstr "Продукты"
+
+msgid "About"
+msgstr "О нас"
+
+msgid "Help"
+msgstr "Помощь"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Logout"
+msgstr "Выход"
+
+msgid "Login"
+msgstr "Вход"
+
+msgid "Register"
+msgstr "Регистрация"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Map View"
+msgstr "Карта"
+
+msgid "List View"
+msgstr "Список"
+
+msgid "Near Me"
+msgstr "Рядом"
+
+msgid "Popular"
+msgstr "Популярные"
+
+msgid "New"
+msgstr "Новые"
+
+msgid "Top Rated"
+msgstr "Высокий рейтинг"
+
+msgid "Recommended"
+msgstr "Рекомендуемые"
+
+msgid "Verified"
+msgstr "Проверено"
+
+msgid "Trusted"
+msgstr "Надежный"
+
+msgid "Premium"
+msgstr "Премиум"
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "Book Now"
+msgstr "Забронировать"
+
+msgid "Reserve"
+msgstr "Резерв"
+
+msgid "Order Online"
+msgstr "Заказать онлайн"
+
+msgid "Delivery"
+msgstr "Доставка"
+
+msgid "Takeout"
+msgstr "На вынос"
+
+msgid "Dine-in"
+msgstr "В заведении"
+
+msgid "Parking"
+msgstr "Парковка"
+
+msgid "WiFi"
+msgstr "Wi-Fi"
+
+msgid "Accessibility"
+msgstr "Доступность"
+
+msgid "Pet Friendly"
+msgstr "Дружелюбно к питомцам"
+
+msgid "Family Friendly"
+msgstr "Семейный"
+
+msgid "Outdoor Seating"
+msgstr "Уличные места"
+
+msgid "Air Conditioning"
+msgstr "Кондиционер"
+
+msgid "Heating"
+msgstr "Отопление"
+
+msgid "Credit Card"
+msgstr "Кредитная карта"
+
+msgid "Cash"
+msgstr "Наличные"
+
+msgid "Mobile Payment"
+msgstr "Мобильный платеж"
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Google Pay"
+msgstr "Google Pay"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Share Link"
+msgstr "Поделиться ссылкой"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "Browse"
+msgstr "Обзор"
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Finish"
+msgstr "Завершить"
+
+msgid "Loading"
+msgstr "Загрузка"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Success"
+msgstr "Успешно"
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+msgid "Info"
+msgstr "Информация"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Resume"
+msgstr "Возобновить"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Upgrade"
+msgstr "Обновить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "Disable"
+msgstr "Отключить"
+
+msgid "Show"
+msgstr "Показать"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Expand"
+msgstr "Развернуть"
+
+msgid "Collapse"
+msgstr "Свернуть"
+
+msgid "Maximize"
+msgstr "Развернуть"
+
+msgid "Minimize"
+msgstr "Свернуть"
+
+msgid "Fullscreen"
+msgstr "Полноэкранный режим"
+
+msgid "Exit Fullscreen"
+msgstr "Выход из полноэкранного режима"
+
+msgid "Print"
+msgstr "Печать"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Backup"
+msgstr "Резервное копирование"
+
+msgid "Restore"
+msgstr "Восстановление"
+
+msgid "Sync"
+msgstr "Синхронизация"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Online"
+msgstr "Онлайн"
+
+msgid "Offline"
+msgstr "Офлайн"
+
+msgid "Available"
+msgstr "Доступно"
+
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgid "Busy"
+msgstr "Занято"
+
+msgid "Away"
+msgstr "Отошел"
+
+msgid "Invisible"
+msgstr "Невидимый"
+
+msgid "Visible"
+msgstr "Видимый"
+
+msgid "Public"
+msgstr "Публичный"
+
+msgid "Private"
+msgstr "Приватный"
+
+msgid "All"
+msgstr "Все"
+
+msgid "None"
+msgstr "Никто"
+
+msgid "Some"
+msgstr "Некоторые"
+
+msgid "Most"
+msgstr "Большинство"
+
+msgid "Few"
+msgstr "Немного"
+
+msgid "Many"
+msgstr "Многие"
+
+msgid "Several"
+msgstr "Несколько"
+
+msgid "One"
+msgstr "Один"
+
+msgid "Two"
+msgstr "Два"
+
+msgid "Three"
+msgstr "Три"
+
+msgid "Four"
+msgstr "Четыре"
+
+msgid "Five"
+msgstr "Пять"
+
+msgid "First"
+msgstr "Первый"
+
+msgid "Second"
+msgstr "Второй"
+
+msgid "Third"
+msgstr "Третий"
+
+msgid "Last"
+msgstr "Последний"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "This Week"
+msgstr "Эта неделя"
+
+msgid "Last Week"
+msgstr "Прошлая неделя"
+
+msgid "Next Week"
+msgstr "Следующая неделя"
+
+msgid "This Month"
+msgstr "Этот месяц"
+
+msgid "Last Month"
+msgstr "Прошлый месяц"
+
+msgid "Next Month"
+msgstr "Следующий месяц"
+
+msgid "This Year"
+msgstr "Этот год"
+
+msgid "Last Year"
+msgstr "Прошлый год"
+
+msgid "Next Year"
+msgstr "Следующий год"
+
+msgid "Morning"
+msgstr "Утро"
+
+msgid "Afternoon"
+msgstr "День"
+
+msgid "Evening"
+msgstr "Вечер"
+
+msgid "Night"
+msgstr "Ночь"
+
+msgid "Dawn"
+msgstr "Рассвет"
+
+msgid "Dusk"
+msgstr "Сумерки"
+
+msgid "Noon"
+msgstr "Полдень"
+
+msgid "Midnight"
+msgstr "Полночь"
+
+msgid "Spring"
+msgstr "Весна"
+
+msgid "Summer"
+msgstr "Лето"
+
+msgid "Autumn"
+msgstr "Осень"
+
+msgid "Winter"
+msgstr "Зима"
+
+msgid "Monday"
+msgstr "Понедельник"
+
+msgid "Tuesday"
+msgstr "Вторник"
+
+msgid "Wednesday"
+msgstr "Среда"
+
+msgid "Thursday"
+msgstr "Четверг"
+
+msgid "Friday"
+msgstr "Пятница"
+
+msgid "Saturday"
+msgstr "Суббота"
+
+msgid "Sunday"
+msgstr "Воскресенье"
+
+msgid "January"
+msgstr "Январь"
+
+msgid "February"
+msgstr "Февраль"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрель"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июнь"
+
+msgid "July"
+msgstr "Июль"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябрь"
+
+msgid "October"
+msgstr "Октябрь"
+
+msgid "November"
+msgstr "Ноябрь"
+
+msgid "December"
+msgstr "Декабрь"

@@ -1,0 +1,573 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Dashboard" %} - Luma{% endblock %}
+
+{% block extra_css %}
+<style>
+.sidebar {
+    width: 280px;
+    min-height: calc(100vh - 80px);
+    transition: all 0.3s ease;
+}
+
+.sidebar-collapsed {
+    width: 80px;
+}
+
+.sidebar-collapsed .sidebar-text {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-submenu {
+    display: none !important;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.data-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.data-table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.data-table tr:hover td {
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.action-btn {
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        z-index: 40;
+        height: calc(100vh - 80px);
+        top: 80px;
+    }
+    
+    .sidebar.open {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 30;
+    }
+    
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="space-y-2">
+                <!-- Dashboard -->
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <!-- Users -->
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('usersSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="sidebar-text">{% trans "Users" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="usersArrow"></i>
+                    </button>
+                    <div id="usersSubmenu" class="sidebar-submenu hidden ml-8 mt-2 space-y-1">
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "All Users" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Add User" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Businesses -->
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('businessesSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-store w-5"></i>
+                            <span class="sidebar-text">{% trans "Businesses" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="businessesArrow"></i>
+                    </button>
+                    <div id="businessesSubmenu" class="sidebar-submenu hidden ml-8 mt-2 space-y-1">
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "All Businesses" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Pending Approval" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Categories" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Reviews -->
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('reviewsSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-star w-5"></i>
+                            <span class="sidebar-text">{% trans "Reviews" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="reviewsArrow"></i>
+                    </button>
+                    <div id="reviewsSubmenu" class="sidebar-submenu hidden ml-8 mt-2 space-y-1">
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "All Reviews" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Flagged" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- International -->
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('i18nSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-globe w-5"></i>
+                            <span class="sidebar-text">{% trans "International" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="i18nArrow"></i>
+                    </button>
+                    <div id="i18nSubmenu" class="sidebar-submenu hidden ml-8 mt-2 space-y-1">
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Translations" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Cultural Preferences" %}
+                        </a>
+                        <a href="#" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Regional Settings" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Reports -->
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span class="sidebar-text">{% trans "Reports" %}</span>
+                </a>
+                
+                <!-- Settings -->
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-cog w-5"></i>
+                    <span class="sidebar-text">{% trans "Settings" %}</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">{% trans "Dashboard" %}</h1>
+                        <p class="text-gray-500 text-sm">{% trans "Welcome back, Admin" %}</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="{% trans 'Search...' %}" class="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 w-64">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <button class="relative p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="font-semibold text-sm">{{ user.username }}</p>
+                            <p class="text-xs text-gray-500">{% trans "Administrator" %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="px-6 pb-8">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Users -->
+                <div class="stat-card glass rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-users text-indigo-600 text-xl"></i>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">+12%</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900">1,234</h3>
+                    <p class="text-gray-500 text-sm">{% trans "Total Users" %}</p>
+                </div>
+                
+                <!-- Active Businesses -->
+                <div class="stat-card glass rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-store text-green-600 text-xl"></i>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">+8%</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900">567</h3>
+                    <p class="text-gray-500 text-sm">{% trans "Active Businesses" %}</p>
+                </div>
+                
+                <!-- Total Reviews -->
+                <div class="stat-card glass rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-star text-yellow-600 text-xl"></i>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">+23%</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900">8,901</h3>
+                    <p class="text-gray-500 text-sm">{% trans "Total Reviews" %}</p>
+                </div>
+                
+                <!-- Pending Approvals -->
+                <div class="stat-card glass rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-clock text-red-600 text-xl"></i>
+                        </div>
+                        <span class="text-red-500 text-sm font-semibold">-5%</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900">23</h3>
+                    <p class="text-gray-500 text-sm">{% trans "Pending Approvals" %}</p>
+                </div>
+            </div>
+            
+            <!-- Charts and Tables Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Chart -->
+                <div class="lg:col-span-2 glass rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold gradient-text">{% trans "User Growth" %}</h2>
+                        <select class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option>{% trans "Last 7 days" %}</option>
+                            <option>{% trans "Last 30 days" %}</option>
+                            <option>{% trans "Last 90 days" %}</option>
+                        </select>
+                    </div>
+                    <div class="h-64 flex items-center justify-center bg-slate-50 rounded-xl">
+                        <div class="text-center text-gray-400">
+                            <i class="fas fa-chart-line text-4xl mb-2"></i>
+                            <p>{% trans "Chart placeholder" %}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="glass rounded-2xl p-6 shadow-lg">
+                    <h2 class="text-xl font-bold gradient-text mb-6">{% trans "Recent Activity" %}</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-plus text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">{% trans "New user registered" %}</p>
+                                <p class="text-xs text-gray-500">2 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-store text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">{% trans "Business approved" %}</p>
+                                <p class="text-xs text-gray-500">15 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-yellow-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">{% trans "New review submitted" %}</p>
+                                <p class="text-xs text-gray-500">1 hour ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-flag text-red-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">{% trans "Review flagged" %}</p>
+                                <p class="text-xs text-gray-500">3 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Users Table -->
+            <div class="glass rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-xl font-bold gradient-text">{% trans "Recent Users" %}</h2>
+                    <div class="flex items-center space-x-3">
+                        <input type="text" placeholder="{% trans 'Search users...' %}" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button class="px-4 py-2 gradient-primary text-white rounded-xl font-semibold hover:scale-105 transition-transform">
+                            <i class="fas fa-plus mr-2"></i>{% trans "Add User" %}
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-3 text-left rounded-tl-xl">{% trans "User" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Email" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Role" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Status" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Joined" %}</th>
+                                <th class="px-6 py-3 text-center rounded-tr-xl">{% trans "Actions" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-100">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <span class="font-semibold">John Doe</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">john@example.com</td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-info">{% trans "User" %}</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-success">{% trans "Active" %}</span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">Jan 15, 2026</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <button class="action-btn p-2 rounded-lg hover:bg-blue-50 text-blue-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <span class="font-semibold">Jane Smith</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">jane@example.com</td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-warning">{% trans "Business Owner" %}</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-success">{% trans "Active" %}</span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">Jan 10, 2026</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <button class="action-btn p-2 rounded-lg hover:bg-blue-50 text-blue-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <span class="font-semibold">Bob Wilson</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">bob@example.com</td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-info">{% trans "User" %}</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="badge badge-danger">{% trans "Inactive" %}</span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">Jan 5, 2026</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <button class="action-btn p-2 rounded-lg hover:bg-blue-50 text-blue-600">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-6">
+                    <p class="text-sm text-gray-500">{% trans "Showing 1 to 3 of 1,234 entries" %}</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-50">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white">1</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">3</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">...</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">123</button>
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    sidebar.classList.toggle('hidden');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+}
+
+function toggleSubmenu(submenuId) {
+    const submenu = document.getElementById(submenuId);
+    const arrow = document.getElementById(submenuId.replace('Submenu', 'Arrow'));
+    
+    submenu.classList.toggle('hidden');
+    arrow.classList.toggle('rotate-180');
+}
+
+// Close sidebar on window resize
+window.addEventListener('resize', function() {
+    if (window.innerWidth >= 1024) {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.remove('hidden', 'open');
+        overlay.classList.remove('show');
+    }
+});
+</script>
+{% endblock %}

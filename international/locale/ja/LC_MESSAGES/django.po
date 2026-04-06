@@ -1,0 +1,590 @@
+# Japanese translation for Luma
+# Copyright (C) 2024 Luma Platform
+# This file is distributed under the same license as the Luma package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Luma 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: Luma Team <team@luma.com>\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Common translations
+msgid "Welcome"
+msgstr "ようこそ"
+
+msgid "Business"
+msgstr "ビジネス"
+
+msgid "Businesses"
+msgstr "ビジネス一覧"
+
+msgid "Categories"
+msgstr "カテゴリー"
+
+msgid "Reviews"
+msgstr "レビュー"
+
+msgid "Rating"
+msgstr "評価"
+
+msgid "Address"
+msgstr "住所"
+
+msgid "Phone"
+msgstr "電話番号"
+
+msgid "Website"
+msgstr "ウェブサイト"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Sort"
+msgstr "並び替え"
+
+msgid "View Details"
+msgstr "詳細を見る"
+
+msgid "Contact"
+msgstr "連絡先"
+
+msgid "Directions"
+msgstr "道順"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Favorite"
+msgstr "お気に入り"
+
+msgid "Add Review"
+msgstr "レビューを追加"
+
+msgid "Photos"
+msgstr "写真"
+
+msgid "Hours"
+msgstr "営業時間"
+
+msgid "Closed"
+msgstr "営業終了"
+
+msgid "Open"
+msgstr "営業中"
+
+msgid "Price Range"
+msgstr "価格帯"
+
+msgid "Features"
+msgstr "特徴"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Products"
+msgstr "製品"
+
+msgid "About"
+msgstr "について"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Profile"
+msgstr "プロフィール"
+
+msgid "Logout"
+msgstr "ログアウト"
+
+msgid "Login"
+msgstr "ログイン"
+
+msgid "Register"
+msgstr "登録"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Map View"
+msgstr "マップ表示"
+
+msgid "List View"
+msgstr "リスト表示"
+
+msgid "Near Me"
+msgstr "近く"
+
+msgid "Popular"
+msgstr "人気"
+
+msgid "New"
+msgstr "新着"
+
+msgid "Top Rated"
+msgstr "高評価"
+
+msgid "Recommended"
+msgstr "おすすめ"
+
+msgid "Verified"
+msgstr "認証済み"
+
+msgid "Trusted"
+msgstr "信頼済み"
+
+msgid "Premium"
+msgstr "プレミアム"
+
+msgid "Free"
+msgstr "無料"
+
+msgid "Book Now"
+msgstr "今すぐ予約"
+
+msgid "Reserve"
+msgstr "予約"
+
+msgid "Order Online"
+msgstr "オンライン注文"
+
+msgid "Delivery"
+msgstr "デリバリー"
+
+msgid "Takeout"
+msgstr "テイクアウト"
+
+msgid "Dine-in"
+msgstr "店内飲食"
+
+msgid "Parking"
+msgstr "駐車場"
+
+msgid "WiFi"
+msgstr "Wi-Fi"
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+msgid "Pet Friendly"
+msgstr "ペット可"
+
+msgid "Family Friendly"
+msgstr "ファミリー向け"
+
+msgid "Outdoor Seating"
+msgstr "屋外席"
+
+msgid "Air Conditioning"
+msgstr "エアコン"
+
+msgid "Heating"
+msgstr "暖房"
+
+msgid "Credit Card"
+msgstr "クレジットカード"
+
+msgid "Cash"
+msgstr "現金"
+
+msgid "Mobile Payment"
+msgstr "モバイル決済"
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Google Pay"
+msgstr "Google Pay"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Submit"
+msgstr "送信"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Share Link"
+msgstr "リンクを共有"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Upload"
+msgstr "アップロード"
+
+msgid "Browse"
+msgstr "参照"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Finish"
+msgstr "完了"
+
+msgid "Loading"
+msgstr "読み込み中"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Continue"
+msgstr "続行"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Upgrade"
+msgstr "アップグレード"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Uninstall"
+msgstr "アンインストール"
+
+msgid "Enable"
+msgstr "有効にする"
+
+msgid "Disable"
+msgstr "無効にする"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Hide"
+msgstr "非表示"
+
+msgid "Expand"
+msgstr "展開"
+
+msgid "Collapse"
+msgstr "折りたたむ"
+
+msgid "Maximize"
+msgstr "最大化"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Fullscreen"
+msgstr "フルスクリーン"
+
+msgid "Exit Fullscreen"
+msgstr "フルスクリーン終了"
+
+msgid "Print"
+msgstr "印刷"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Sync"
+msgstr "同期"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Online"
+msgstr "オンライン"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "Available"
+msgstr "利用可能"
+
+msgid "Unavailable"
+msgstr "利用不可"
+
+msgid "Busy"
+msgstr "取り込み中"
+
+msgid "Away"
+msgstr "離席中"
+
+msgid "Invisible"
+msgstr "非表示"
+
+msgid "Visible"
+msgstr "表示"
+
+msgid "Public"
+msgstr "公開"
+
+msgid "Private"
+msgstr "非公開"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Some"
+msgstr "一部"
+
+msgid "Most"
+msgstr "ほとんど"
+
+msgid "Few"
+msgstr "少数"
+
+msgid "Many"
+msgstr "多数"
+
+msgid "Several"
+msgstr "いくつか"
+
+msgid "One"
+msgstr "一"
+
+msgid "Two"
+msgstr "二"
+
+msgid "Three"
+msgstr "三"
+
+msgid "Four"
+msgstr "四"
+
+msgid "Five"
+msgstr "五"
+
+msgid "First"
+msgstr "最初"
+
+msgid "Second"
+msgstr "二番目"
+
+msgid "Third"
+msgstr "三番目"
+
+msgid "Last"
+msgstr "最後"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "Tomorrow"
+msgstr "明日"
+
+msgid "This Week"
+msgstr "今週"
+
+msgid "Last Week"
+msgstr "先週"
+
+msgid "Next Week"
+msgstr "来週"
+
+msgid "This Month"
+msgstr "今月"
+
+msgid "Last Month"
+msgstr "先月"
+
+msgid "Next Month"
+msgstr "来月"
+
+msgid "This Year"
+msgstr "今年"
+
+msgid "Last Year"
+msgstr "去年"
+
+msgid "Next Year"
+msgstr "来年"
+
+msgid "Morning"
+msgstr "朝"
+
+msgid "Afternoon"
+msgstr "午後"
+
+msgid "Evening"
+msgstr "夕方"
+
+msgid "Night"
+msgstr "夜"
+
+msgid "Dawn"
+msgstr "夜明け"
+
+msgid "Dusk"
+msgstr "夕暮れ"
+
+msgid "Noon"
+msgstr "正午"
+
+msgid "Midnight"
+msgstr "真夜中"
+
+msgid "Spring"
+msgstr "春"
+
+msgid "Summer"
+msgstr "夏"
+
+msgid "Autumn"
+msgstr "秋"
+
+msgid "Winter"
+msgstr "冬"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"

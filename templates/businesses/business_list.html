@@ -1,0 +1,457 @@
+{% extends 'base.html' %}
+{% load international_tags static %}
+{% load i18n %}
+
+{% block title %}{% trans "Businesses" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-indigo-200/30 to-cyan-200/30 rounded-full blur-3xl float"></div>
+    <div class="absolute bottom-20 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200/30 to-pink-200/30 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <div class="text-center mb-12 slide-up">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">{% trans "Discover" %}</span>
+                <span class="text-slate-900">{% trans "Businesses" %}</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">{% trans "Explore exceptional local businesses in your area" %}</p>
+        </div>
+
+        <!-- Premium Search and Filters -->
+        <div class="glass rounded-[32px] p-8 mb-12 hover-glow card-3d slide-up" style="animation-delay: 0.1s;">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Search Bar -->
+                <div class="md:col-span-2">
+                    <div class="relative">
+                        <div class="absolute inset-0 gradient-primary rounded-2xl blur-lg opacity-20"></div>
+                        <div class="relative">
+                            <input type="text" 
+                                   id="searchInput"
+                                   placeholder="{% trans 'Search for businesses...' %}"
+                                   class="w-full pl-12 pr-4 py-4 bg-white border-0 rounded-2xl shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-gray-400 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <select id="categoryFilter" class="w-full px-6 py-4 bg-white border-0 rounded-2xl shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg font-medium">
+                        <option value="">{% trans "All Categories" %}</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="mt-6 flex flex-wrap gap-4 items-center">
+                <!-- Sort Options -->
+                <select id="sortOptions" class="px-6 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                    <option value="name">{% trans "Name" %}</option>
+                    <option value="rating">{% trans "Rating" %}</option>
+                    <option value="newest">{% trans "Newest" %}</option>
+                    <option value="distance">{% trans "Distance" %}</option>
+                </select>
+
+                <!-- View Toggle -->
+                <div class="flex bg-slate-100 rounded-xl p-1">
+                    <button id="listViewBtn" class="px-4 py-2 rounded-lg gradient-primary text-white font-medium transition-all">
+                        <i class="fas fa-list mr-2"></i>{% trans "List" %}
+                    </button>
+                    <button id="gridViewBtn" class="px-4 py-2 rounded-lg text-gray-600 font-medium transition-all hover:bg-white">
+                        <i class="fas fa-th mr-2"></i>{% trans "Grid" %}
+                    </button>
+                    <button id="mapViewBtn" class="px-4 py-2 rounded-lg text-gray-600 font-medium transition-all hover:bg-white">
+                        <i class="fas fa-map mr-2"></i>{% trans "Map" %}
+                    </button>
+                </div>
+
+                <!-- Cultural Preferences -->
+                {% if request.cultural_preferences %}
+                    <div class="flex items-center space-x-3 px-4 py-2 bg-white rounded-xl border border-slate-200">
+                        {% if request.cultural_preferences.show_ratings %}
+                            <span class="text-sm font-medium text-gray-700"><i class="fas fa-star text-yellow-400 mr-1"></i>{% trans "Ratings" %}</span>
+                        {% endif %}
+                        {% if request.cultural_preferences.show_photos %}
+                            <span class="text-sm font-medium text-gray-700"><i class="fas fa-camera text-blue-400 mr-1"></i>{% trans "Photos" %}</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    <!-- Loading State -->
+        <div id="loadingState" class="hidden text-center py-16">
+            <div class="inline-flex flex-col items-center">
+                <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center">
+                    <div class="w-12 h-12 border-4 border-white border-t-transparent rounded-full spinner"></div>
+                </div>
+                <p class="mt-4 text-lg font-medium text-gray-600">{% trans "Loading businesses..." %}</p>
+            </div>
+        </div>
+
+        <!-- Businesses Container -->
+        <div id="businessesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Business cards will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-store-slash text-5xl text-slate-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">{% trans "No businesses found" %}</h3>
+            <p class="text-gray-600 text-lg">{% trans "Try adjusting your search or filters" %}</p>
+        </div>
+
+        <!-- Map View (Hidden by default) -->
+        <div id="mapView" class="hidden">
+            <div class="glass rounded-[32px] p-8">
+                <div id="businessMap" class="h-96 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marked-alt text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">{% trans "Interactive Map" %}</h3>
+                        <p class="text-gray-600">{% trans "Map will be displayed here" %}</p>
+                        <p class="text-sm text-gray-500 mt-2">${filteredBusinesses.length} {% trans "businesses found" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="mt-12 flex justify-center">
+            <!-- Pagination will be loaded here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Global variables
+let currentPage = 1;
+let currentView = 'list';
+let businesses = [];
+let filteredBusinesses = [];
+
+// DOM elements
+const searchInput = document.getElementById('searchInput');
+const categoryFilter = document.getElementById('categoryFilter');
+const sortOptions = document.getElementById('sortOptions');
+const listViewBtn = document.getElementById('listViewBtn');
+const gridViewBtn = document.getElementById('gridViewBtn');
+const mapViewBtn = document.getElementById('mapViewBtn');
+const businessesContainer = document.getElementById('businessesContainer');
+const loadingState = document.getElementById('loadingState');
+const emptyState = document.getElementById('emptyState');
+const mapView = document.getElementById('mapView');
+const pagination = document.getElementById('pagination');
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    loadBusinesses();
+    setupEventListeners();
+});
+
+// Setup event listeners
+function setupEventListeners() {
+    searchInput.addEventListener('input', debounce(filterBusinesses, 300));
+    categoryFilter.addEventListener('change', filterBusinesses);
+    sortOptions.addEventListener('change', sortBusinesses);
+    
+    listViewBtn.addEventListener('click', () => switchView('list'));
+    gridViewBtn.addEventListener('click', () => switchView('grid'));
+    mapViewBtn.addEventListener('click', () => switchView('map'));
+}
+
+// Load businesses from API
+async function loadBusinesses() {
+    showLoading();
+    
+    try {
+        const response = await fetch('{% url "international:localized_businesses" %}');
+        const data = await response.json();
+        
+        if (response.ok) {
+            businesses = data.businesses;
+            filteredBusinesses = [...businesses];
+            renderBusinesses();
+            hideLoading();
+        } else {
+            showError('Failed to load businesses');
+        }
+    } catch (error) {
+        console.error('Error loading businesses:', error);
+        showError('Network error. Please try again.');
+    }
+}
+
+// Filter businesses
+function filterBusinesses() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const categoryId = categoryFilter.value;
+    
+    filteredBusinesses = businesses.filter(business => {
+        const matchesSearch = !searchTerm || 
+            business.name.toLowerCase().includes(searchTerm) ||
+            business.description.toLowerCase().includes(searchTerm) ||
+            business.category.toLowerCase().includes(searchTerm);
+        
+        const matchesCategory = !categoryId || 
+            business.category_id === parseInt(categoryId);
+        
+        return matchesSearch && matchesCategory;
+    });
+    
+    currentPage = 1;
+    renderBusinesses();
+}
+
+// Sort businesses
+function sortBusinesses() {
+    const sortBy = sortOptions.value;
+    
+    switch(sortBy) {
+        case 'name':
+            filteredBusinesses.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case 'rating':
+            filteredBusinesses.sort((a, b) => b.average_rating - a.average_rating);
+            break;
+        case 'newest':
+            filteredBusinesses.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            break;
+        case 'distance':
+            // Would need user location for this
+            filteredBusinesses.sort((a, b) => (a.distance || 0) - (b.distance || 0));
+            break;
+    }
+    
+    renderBusinesses();
+}
+
+// Switch view
+function switchView(view) {
+    currentView = view;
+    
+    // Update button states
+    [listViewBtn, gridViewBtn, mapViewBtn].forEach(btn => {
+        btn.classList.remove('bg-white', 'shadow-sm');
+    });
+    
+    // Show/hide appropriate containers
+    businessesContainer.style.display = 'none';
+    mapView.style.display = 'none';
+    
+    switch(view) {
+        case 'list':
+            listViewBtn.classList.add('bg-white', 'shadow-sm');
+            businessesContainer.style.display = 'block';
+            businessesContainer.className = 'space-y-4';
+            break;
+        case 'grid':
+            gridViewBtn.classList.add('bg-white', 'shadow-sm');
+            businessesContainer.style.display = 'block';
+            businessesContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+            break;
+        case 'map':
+            mapViewBtn.classList.add('bg-white', 'shadow-sm');
+            mapView.style.display = 'block';
+            renderMap();
+            return;
+    }
+    
+    renderBusinesses();
+}
+
+// Render businesses
+function renderBusinesses() {
+    if (filteredBusinesses.length === 0) {
+        businessesContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+    
+    emptyState.classList.add('hidden');
+    
+    if (currentView === 'list') {
+        businessesContainer.innerHTML = filteredBusinesses.map(business => createBusinessCard(business, 'list')).join('');
+    } else {
+        businessesContainer.innerHTML = filteredBusinesses.map(business => createBusinessCard(business, 'grid')).join('');
+    }
+}
+
+// Create business card HTML with premium design
+function createBusinessCard(business, viewType) {
+    const shouldShowRatings = true;
+    const shouldShowPhotos = true;
+    
+    if (viewType === 'list') {
+        return `
+            <div class="bg-white rounded-[24px] shadow-lg hover-lift card-3d p-6 stagger-item group cursor-pointer border border-slate-100">
+                <div class="flex space-x-6">
+                    ${business.cover_image && shouldShowPhotos ? `
+                        <div class="relative">
+                            <img src="${business.cover_image}" alt="${business.name}" class="w-32 h-32 object-cover rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                            <div class="absolute inset-0 gradient-primary rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        </div>
+                    ` : `
+                        <div class="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-store text-slate-400 text-3xl"></i>
+                        </div>
+                    `}
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:gradient-text transition-all">${business.name}</h3>
+                                <p class="text-sm font-medium text-gray-600 mt-1">${business.category}</p>
+                                <p class="text-sm text-gray-500 mt-1 flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>${business.address}
+                                </p>
+                            </div>
+                            ${shouldShowRatings && business.average_rating > 0 ? `
+                                <div class="text-right">
+                                    <div class="flex items-center bg-gradient-to-r from-yellow-100 to-yellow-200 px-3 py-1 rounded-full">
+                                        <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                        <span class="font-bold text-yellow-700">${business.average_rating}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">${business.review_count} {% trans "reviews" %}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-gray-600 mb-4">
+                            ${business.phone ? `
+                                <a href="tel:${business.phone}" class="flex items-center hover:text-indigo-600 transition-colors">
+                                    <i class="fas fa-phone mr-2"></i> ${business.phone}
+                                </a>
+                            ` : ''}
+                            ${business.website ? `
+                                <a href="${business.website}" target="_blank" class="flex items-center hover:text-indigo-600 transition-colors">
+                                    <i class="fas fa-globe mr-2"></i> {% trans "Website" %}
+                                </a>
+                            ` : ''}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <a href="/business/${business.id}/" class="inline-flex items-center px-6 py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple shadow-lg">
+                                {% trans "View Details" %}
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                            <button class="p-3 bg-slate-100 rounded-xl hover:bg-slate-200 transition-colors">
+                                <i class="fas fa-heart text-gray-400 hover:text-red-500 transition-colors"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    } else {
+        return `
+            <div class="bg-white rounded-[24px] shadow-lg hover-lift card-3d overflow-hidden stagger-item group cursor-pointer border border-slate-100">
+                ${business.cover_image && shouldShowPhotos ? `
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${business.cover_image}" alt="${business.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 gradient-primary opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        ${shouldShowRatings && business.average_rating > 0 ? `
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center shadow-lg">
+                                <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                <span class="font-bold text-slate-900">${business.average_rating}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                ` : `
+                    <div class="h-56 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                        <i class="fas fa-store text-slate-400 text-5xl"></i>
+                    </div>
+                `}
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:gradient-text transition-all">${business.name}</h3>
+                            <p class="text-sm font-medium text-gray-600 mt-1">${business.category}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 flex items-center">
+                        <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>${business.address}
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3 text-sm text-gray-600">
+                            ${business.phone ? `
+                                <a href="tel:${business.phone}" class="p-2 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            ` : ''}
+                            ${business.website ? `
+                                <a href="${business.website}" target="_blank" class="p-2 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+                                    <i class="fas fa-globe"></i>
+                                </a>
+                            ` : ''}
+                        </div>
+                        <a href="/business/${business.id}/" class="w-full block text-center px-6 py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple shadow-lg">
+                            {% trans "View Details" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Render map (placeholder)
+function renderMap() {
+    const mapContainer = document.getElementById('businessMap');
+    mapContainer.innerHTML = `
+        <div class="text-center">
+            <i class="fas fa-map-marked-alt text-4xl text-gray-400 mb-2"></i>
+            <p class="text-gray-600">{% trans "Interactive map coming soon" %}</p>
+            <p class="text-sm text-gray-500 mt-2">${filteredBusinesses.length} {% trans "businesses found" %}</p>
+        </div>
+    `;
+}
+
+// Utility functions
+function showLoading() {
+    loadingState.classList.remove('hidden');
+    businessesContainer.style.display = 'none';
+    mapView.style.display = 'none';
+    emptyState.classList.add('hidden');
+}
+
+function hideLoading() {
+    loadingState.classList.add('hidden');
+}
+
+function showError(message) {
+    hideLoading();
+    businessesContainer.innerHTML = `
+        <div class="col-span-full text-center py-8">
+            <div class="text-red-600 mb-2">
+                <i class="fas fa-exclamation-triangle text-2xl"></i>
+            </div>
+            <p class="text-gray-600">${message}</p>
+        </div>
+    `;
+}
+
+// Debounce function
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+</script>
+{% endblock %}

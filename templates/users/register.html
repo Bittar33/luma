@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Register" %} - Luma{% endblock %}
+
+{% block extra_css %}
+<style>
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.25rem;
+}
+
+.strength-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    width: 0%;
+}
+
+.strength-weak { width: 33%; background: #ef4444; }
+.strength-medium { width: 66%; background: #f59e0b; }
+.strength-strong { width: 100%; background: #10b981; }
+
+.strength-text {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.strength-text.weak { color: #ef4444; }
+.strength-text.medium { color: #f59e0b; }
+.strength-text.strong { color: #10b981; }
+
+.input-focused {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.input-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+.input-success {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+}
+
+.password-requirements {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    color: #94a3b8;
+}
+
+.requirement.met {
+    color: #10b981;
+}
+
+.requirement i {
+    font-size: 0.75rem;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="w-full max-w-md">
+        <!-- Register Card -->
+        <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl slide-up">
+            <!-- Header -->
+            <div class="text-center mb-6 sm:mb-8">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 shadow-lg hover-scale">
+                    <i class="fas fa-user-plus text-white text-2xl sm:text-3xl"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold gradient-text mb-2">{% trans "Create Account" %}</h1>
+                <p class="text-sm sm:text-base text-gray-600">{% trans "Join Luma today" %}</p>
+            </div>
+
+            <!-- Register Form -->
+            <form method="post" class="space-y-4 sm:space-y-6" id="registerForm">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="space-y-2">
+                    <label for="{{ field.id_for_label }}" class="block text-xs sm:text-sm font-semibold text-gray-700">
+                        {% if field.name == 'username' %}
+                            {% trans "Choose a username" %}
+                        {% elif field.name == 'password1' %}
+                            {% trans "Create a secure password" %}
+                        {% elif field.name == 'password2' %}
+                            {% trans "Confirm your password" %}
+                        {% else %}
+                            {{ field.label }}
+                        {% endif %}
+                    </label>
+                    {{ field }}
+                    
+                    {% if field.name == 'password1' %}
+                    <div class="password-requirements hidden" id="passwordRequirements">
+                        <div class="requirement" id="req-length">
+                            <i class="fas fa-circle"></i>
+                            <span>{% trans "At least 8 characters" %}</span>
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <i class="fas fa-circle"></i>
+                            <span>{% trans "Contains a number" %}</span>
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <i class="fas fa-circle"></i>
+                            <span>{% trans "Contains uppercase letter" %}</span>
+                        </div>
+                    </div>
+                    <div class="password-strength hidden" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">{% trans "Weak" %}</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p class="text-red-600 text-xs sm:text-sm mt-1">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                    {% if field.help_text and field.name != 'password1' %}
+                        <p class="text-gray-500 text-xs sm:text-sm">{{ field.help_text }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <!-- Terms & Conditions -->
+                <div class="flex items-start space-x-2 sm:space-x-3">
+                    <input type="checkbox" required class="w-4 h-4 mt-0.5 sm:mt-1 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                    <label class="text-xs sm:text-sm text-gray-600">
+                        {% trans "I agree to the" %} 
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">{% trans "Terms of Service" %}</a> 
+                        {% trans "and" %} 
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">{% trans "Privacy Policy" %}</a>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full py-3 sm:py-4 gradient-primary text-white rounded-xl font-bold text-base sm:text-lg hover:scale-105 hover:shadow-xl transition-all ripple shadow-lg shadow-indigo-500/30 relative overflow-hidden"
+                >
+                    <span id="btnText">{% trans "Create Account" %}</span>
+                    <span id="btnSpinner" class="loading-spinner hidden"></span>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center my-4 sm:my-6">
+                <div class="flex-1 border-t border-slate-200"></div>
+                <span class="px-3 sm:px-4 text-xs sm:text-sm text-gray-500">{% trans "or continue with" %}</span>
+                <div class="flex-1 border-t border-slate-200"></div>
+            </div>
+
+            <!-- Social Register -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <button class="flex items-center justify-center space-x-2 py-2 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 hover:border-slate-300 hover:scale-105 transition-all">
+                    <i class="fab fa-google text-red-500 text-sm sm:text-base"></i>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Google</span>
+                </button>
+                <button class="flex items-center justify-center space-x-2 py-2 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 hover:border-slate-300 hover:scale-105 transition-all">
+                    <i class="fab fa-facebook text-blue-600 text-sm sm:text-base"></i>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Facebook</span>
+                </button>
+            </div>
+
+            <!-- Login Link -->
+            <p class="text-center mt-6 sm:mt-8 text-sm sm:text-base text-gray-600">
+                {% trans "Already have an account?" %} 
+                <a href="{% url 'users:login' %}" class="text-indigo-600 hover:text-indigo-800 font-bold transition-colors hover:underline">
+                    {% trans "Sign in instead" %}
+                </a>
+            </p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-4 sm:mt-6">
+            <a href="{% url 'businesses:home' %}" class="text-gray-600 hover:text-indigo-600 font-semibold transition-colors inline-flex items-center space-x-2 text-sm sm:text-base">
+                <i class="fas fa-arrow-left"></i>
+                <span>{% trans "Back to Home" %}</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const registerForm = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const password1Field = document.getElementById('id_password1');
+    const password2Field = document.getElementById('id_password2');
+    const passwordRequirements = document.getElementById('passwordRequirements');
+    const passwordStrength = document.getElementById('passwordStrength');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+    
+    const reqLength = document.getElementById('req-length');
+    const reqNumber = document.getElementById('req-number');
+    const reqUppercase = document.getElementById('req-uppercase');
+    
+    // Password strength checker
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        let requirements = {
+            length: password.length >= 8,
+            number: /\d/.test(password),
+            uppercase: /[A-Z]/.test(password)
+        };
+        
+        if (requirements.length) strength++;
+        if (requirements.number) strength++;
+        if (requirements.uppercase) strength++;
+        
+        return { strength, requirements };
+    }
+    
+    // Update requirements UI
+    function updateRequirements(requirements) {
+        if (requirements.length) {
+            reqLength.classList.add('met');
+            reqLength.querySelector('i').classList.remove('fa-circle');
+            reqLength.querySelector('i').classList.add('fa-check-circle');
+        } else {
+            reqLength.classList.remove('met');
+            reqLength.querySelector('i').classList.add('fa-circle');
+            reqLength.querySelector('i').classList.remove('fa-check-circle');
+        }
+        
+        if (requirements.number) {
+            reqNumber.classList.add('met');
+            reqNumber.querySelector('i').classList.remove('fa-circle');
+            reqNumber.querySelector('i').classList.add('fa-check-circle');
+        } else {
+            reqNumber.classList.remove('met');
+            reqNumber.querySelector('i').classList.add('fa-circle');
+            reqNumber.querySelector('i').classList.remove('fa-check-circle');
+        }
+        
+        if (requirements.uppercase) {
+            reqUppercase.classList.add('met');
+            reqUppercase.querySelector('i').classList.remove('fa-circle');
+            reqUppercase.querySelector('i').classList.add('fa-check-circle');
+        } else {
+            reqUppercase.classList.remove('met');
+            reqUppercase.querySelector('i').classList.add('fa-circle');
+            reqUppercase.querySelector('i').classList.remove('fa-check-circle');
+        }
+    }
+    
+    // Update strength bar
+    function updateStrengthBar(strength) {
+        strengthFill.classList.remove('strength-weak', 'strength-medium', 'strength-strong');
+        strengthText.classList.remove('weak', 'medium', 'strong');
+        
+        if (strength === 0) {
+            strengthFill.style.width = '0%';
+        } else if (strength === 1) {
+            strengthFill.classList.add('strength-weak');
+            strengthText.classList.add('weak');
+            strengthText.textContent = '{% trans "Weak" %}';
+        } else if (strength === 2) {
+            strengthFill.classList.add('strength-medium');
+            strengthText.classList.add('medium');
+            strengthText.textContent = '{% trans "Medium" %}';
+        } else {
+            strengthFill.classList.add('strength-strong');
+            strengthText.classList.add('strong');
+            strengthText.textContent = '{% trans "Strong" %}';
+        }
+    }
+    
+    // Password field events
+    if (password1Field) {
+        password1Field.addEventListener('focus', function() {
+            this.classList.add('input-focused');
+            passwordRequirements.classList.remove('hidden');
+            passwordStrength.classList.remove('hidden');
+        });
+        
+        password1Field.addEventListener('blur', function() {
+            this.classList.remove('input-focused');
+            if (this.value.length === 0) {
+                passwordRequirements.classList.add('hidden');
+                passwordStrength.classList.add('hidden');
+            }
+        });
+        
+        password1Field.addEventListener('input', function() {
+            const { strength, requirements } = checkPasswordStrength(this.value);
+            updateRequirements(requirements);
+            updateStrengthBar(strength);
+            
+            if (this.value.length > 0) {
+                this.classList.add('input-success');
+                this.classList.remove('input-error');
+            } else {
+                this.classList.remove('input-success');
+            }
+        });
+    }
+    
+    // Confirm password field
+    if (password2Field) {
+        password2Field.addEventListener('focus', function() {
+            this.classList.add('input-focused');
+        });
+        
+        password2Field.addEventListener('blur', function() {
+            this.classList.remove('input-focused');
+            if (password1Field && this.value === password1Field.value && this.value.length > 0) {
+                this.classList.add('input-success');
+                this.classList.remove('input-error');
+            } else if (this.value.length > 0) {
+                this.classList.add('input-error');
+                this.classList.remove('input-success');
+            }
+        });
+        
+        password2Field.addEventListener('input', function() {
+            if (password1Field && this.value === password1Field.value) {
+                this.classList.add('input-success');
+                this.classList.remove('input-error');
+            } else {
+                this.classList.remove('input-success');
+            }
+        });
+    }
+    
+    // Username field
+    const usernameField = document.getElementById('id_username');
+    if (usernameField) {
+        usernameField.addEventListener('focus', function() {
+            this.classList.add('input-focused');
+        });
+        
+        usernameField.addEventListener('blur', function() {
+            this.classList.remove('input-focused');
+            if (this.value.length > 0) {
+                this.classList.add('input-success');
+            } else {
+                this.classList.remove('input-success');
+            }
+        });
+    }
+    
+    // Form submission with loading state
+    if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+            let isValid = true;
+            
+            if (usernameField && usernameField.value.trim() === '') {
+                usernameField.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (password1Field && password1Field.value.trim() === '') {
+                password1Field.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (password2Field && password2Field.value.trim() === '') {
+                password2Field.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (password1Field && password2Field && password1Field.value !== password2Field.value) {
+                password2Field.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = '{% trans "Creating account..." %}';
+            btnSpinner.classList.remove('hidden');
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        });
+    }
+    
+    // Remove error class on input
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', function() {
+            this.classList.remove('input-error');
+        });
+    });
+});
+</script>
+{% endblock %}

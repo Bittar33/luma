@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Home" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-200/40 to-cyan-200/40 rounded-full blur-3xl float"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200/40 to-pink-200/40 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
+    
+    <!-- Hero Section - Premium Design -->
+    <main class="relative pt-40 pb-32 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200 shadow-sm mb-8 fade-in">
+                <span class="w-2 h-2 rounded-full gradient-primary pulse-subtle"></span>
+                <span class="text-sm font-medium text-gray-700">{% trans "Global Launch 2026" %}</span>
+            </div>
+            
+            <!-- Main Heading -->
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8 slide-up" style="animation-delay: 0.1s;">
+                <span class="gradient-text">{% trans "Discover Local" %}</span>
+                <br>
+                <span class="text-slate-900">{% trans "Excellence" %}</span>
+            </h1>
+            
+            <!-- Subheading -->
+            <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed slide-up" style="animation-delay: 0.2s;">
+                {% trans "Find and review the most exceptional businesses in your area with our premium global platform." %}
+            </p>
+            
+            <!-- Animated Search Bar -->
+            <div class="max-w-2xl mx-auto mb-16 slide-up" style="animation-delay: 0.3s;">
+                <form action="{% url 'businesses:list' %}" method="get" class="relative">
+                    <div class="absolute inset-0 gradient-primary rounded-3xl blur-lg opacity-30"></div>
+                    <div class="relative flex bg-white rounded-3xl shadow-2xl hover-glow overflow-hidden">
+                        <input 
+                            type="text" 
+                            name="search"
+                            placeholder="{% trans 'Search for businesses...' %}"
+                            class="flex-1 px-8 py-5 text-lg border-0 focus:outline-none focus:ring-0 bg-transparent"
+                        >
+                        <button type="submit" class="gradient-primary text-white px-10 py-5 font-semibold hover-scale ripple">
+                            <i class="fas fa-search mr-2"></i>
+                            {% trans "Search" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Stats -->
+            <div class="flex flex-wrap justify-center gap-12 slide-up" style="animation-delay: 0.4s;">
+                <div class="text-center">
+                    <div class="text-4xl font-black gradient-text">10K+</div>
+                    <div class="text-gray-600 font-medium">{% trans "Businesses" %}</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black gradient-text">50K+</div>
+                    <div class="text-gray-600 font-medium">{% trans "Reviews" %}</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black gradient-text">100+</div>
+                    <div class="text-gray-600 font-medium">{% trans "Categories" %}</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section - Premium Cards -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">
+                    <span class="gradient-text">{% trans "Why Choose Luma" %}</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">{% trans "Experience the future of business discovery" %}</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-[32px] p-10 shadow-lg hover-glow card-3d stagger-item group cursor-pointer">
+                    <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-search text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-900">{% trans "Intelligent Search" %}</h3>
+                    <p class="text-gray-600 leading-relaxed">{% trans "AI-powered search that understands your needs and delivers precise results instantly." %}</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-[32px] p-10 shadow-lg hover-glow card-3d stagger-item group cursor-pointer">
+                    <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-900">{% trans "Verified Reviews" %}</h3>
+                    <p class="text-gray-600 leading-relaxed">{% trans "Authentic reviews from verified customers to help you make informed decisions." %}</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-[32px] p-10 shadow-lg hover-glow card-3d stagger-item group cursor-pointer">
+                    <div class="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-globe text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-900">{% trans "Global Reach" %}</h3>
+                    <p class="text-gray-600 leading-relaxed">{% trans "Available in multiple languages with cultural adaptations for global users." %}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories - Modern Grid -->
+    <section class="py-24 px-6 bg-white/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">
+                    <span class="gradient-text">{% trans "Explore Categories" %}</span>
+                </h2>
+                <p class="text-xl text-gray-600">{% trans "Find what you're looking for" %}</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category Cards -->
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-utensils text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Restaurants" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">2.5K+ {% trans "places" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-shopping-bag text-3xl text-green-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Shopping" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">3.2K+ {% trans "stores" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-heartbeat text-3xl text-red-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Healthcare" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">1.8K+ {% trans "clinics" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-graduation-cap text-3xl text-purple-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Education" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">1.2K+ {% trans "schools" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-bolt text-3xl text-yellow-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Services" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">4.1K+ {% trans "services" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-spa text-3xl text-pink-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Wellness" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">950+ {% trans "centers" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-car text-3xl text-indigo-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Automotive" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">1.5K+ {% trans "shops" %}</p>
+                    </div>
+                </a>
+                
+                <a href="{% url 'businesses:categories' %}" class="group">
+                    <div class="bg-white rounded-[24px] p-8 shadow-lg hover-lift card-3d stagger-item text-center cursor-pointer border border-slate-100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:gradient-primary transition-all duration-300">
+                            <i class="fas fa-home text-3xl text-cyan-600 group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:gradient-text transition-all">{% trans "Real Estate" %}</h3>
+                        <p class="text-gray-500 text-sm mt-2">780+ {% trans "agents" %}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[48px] p-16 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-500/30 to-cyan-500/30 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-purple-500/30 to-pink-500/30 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-6">{% trans "Ready to Get Started?" %}</h2>
+                    <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">{% trans "Join thousands of users discovering amazing businesses every day." %}</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="{% url 'businesses:list' %}" class="px-10 py-5 bg-white text-slate-900 rounded-2xl font-bold hover-scale ripple shadow-xl">
+                            {% trans "Explore Now" %}
+                        </a>
+                        <a href="{% url 'users:register' %}" class="px-10 py-5 gradient-primary text-white rounded-2xl font-bold hover-scale ripple shadow-xl">
+                            {% trans "Sign Up Free" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

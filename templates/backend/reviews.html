@@ -1,0 +1,193 @@
+{% extends 'backend/dashboard.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Reviews Management" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <nav class="space-y-2">
+                <a href="{% url 'backend:dashboard' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('reviewsSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-star w-5"></i>
+                            <span class="sidebar-text">{% trans "Reviews" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="reviewsArrow"></i>
+                    </button>
+                    <div id="reviewsSubmenu" class="sidebar-submenu ml-8 mt-2 space-y-1">
+                        <a href="{% url 'backend:reviews' %}" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+                            {% trans "All Reviews" %}
+                        </a>
+                        <a href="{% url 'backend:reviews_flagged' %}" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "Flagged" %}
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">{% trans "Reviews Management" %}</h1>
+                        <p class="text-gray-500 text-sm">{% trans "Manage all platform reviews" %}</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="px-6 pb-8">
+            <!-- Filters -->
+            <div class="glass rounded-2xl p-6 shadow-lg mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Search" %}</label>
+                        <input type="text" placeholder="{% trans 'Search by content...' %}" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Rating" %}</label>
+                        <select class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">{% trans "All Ratings" %}</option>
+                            <option value="5">5 {% trans "Stars" %}</option>
+                            <option value="4">4+ {% trans "Stars" %}</option>
+                            <option value="3">3+ {% trans "Stars" %}</option>
+                            <option value="2">2+ {% trans "Stars" %}</option>
+                            <option value="1">1 {% trans "Star" %}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Status" %}</label>
+                        <select class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">{% trans "All Status" %}</option>
+                            <option value="approved">{% trans "Approved" %}</option>
+                            <option value="flagged">{% trans "Flagged" %}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Date Range" %}</label>
+                        <input type="date" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews Table -->
+            <div class="glass rounded-2xl p-6 shadow-lg">
+                <div class="overflow-x-auto">
+                    <table class="data-table w-full">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-3 text-left rounded-tl-xl">{% trans "Reviewer" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Business" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Rating" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Review" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Date" %}</th>
+                                <th class="px-6 py-3 text-left">{% trans "Status" %}</th>
+                                <th class="px-6 py-3 text-center rounded-tr-xl">{% trans "Actions" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for review in reviews %}
+                            <tr class="border-b border-slate-100">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <span class="font-semibold">{{ review.user.username }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600">{{ review.business.name }}</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-1">
+                                        {% for i in review.rating|range %}
+                                            <i class="fas fa-star text-yellow-500"></i>
+                                        {% empty %}
+                                            <i class="fas fa-star text-yellow-500"></i>
+                                        {% endfor %}
+                                        <span class="font-semibold ml-2">{{ review.rating }}/5</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-600 max-w-xs truncate">{{ review.content }}</td>
+                                <td class="px-6 py-4 text-gray-600">{{ review.created_at|date:"M d, Y" }}</td>
+                                <td class="px-6 py-4">
+                                    {% if review.is_flagged %}
+                                        <span class="badge badge-danger">{% trans "Flagged" %}</span>
+                                    {% else %}
+                                        <span class="badge badge-success">{% trans "Approved" %}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center space-x-2">
+                                        <button class="action-btn p-2 rounded-lg hover:bg-blue-50 text-blue-600" title="{% trans 'View' %}">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        {% if review.is_flagged %}
+                                        <a href="{% url 'backend:review_approve' review.id %}" class="action-btn p-2 rounded-lg hover:bg-green-50 text-green-600" title="{% trans 'Approve' %}">
+                                            <i class="fas fa-check"></i>
+                                        </a>
+                                        {% endif %}
+                                        <a href="{% url 'backend:review_delete' review.id %}" class="action-btn p-2 rounded-lg hover:bg-red-50 text-red-600" title="{% trans 'Delete' %}">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                                    <i class="fas fa-star text-4xl mb-4"></i>
+                                    <p>{% trans "No reviews found" %}</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-6">
+                    <p class="text-sm text-gray-500">{% trans "Showing 1 to 10 of 8,901 entries" %}</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-50">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white">1</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
+                        <button class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">3</button>
+                        <button class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

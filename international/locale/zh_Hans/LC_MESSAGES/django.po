@@ -1,0 +1,602 @@
+# Chinese (Simplified) translation for Luma
+# Copyright (C) 2024 Luma Platform
+# This file is distributed under the same license as the Luma package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Luma 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: Luma Team <team@luma.com>\n"
+"Language-Team: zh_Hans\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Common translations
+msgid "Welcome"
+msgstr "欢迎"
+
+msgid "Business"
+msgstr "商家"
+
+msgid "Businesses"
+msgstr "商家列表"
+
+msgid "Categories"
+msgstr "分类"
+
+msgid "Reviews"
+msgstr "评价"
+
+msgid "Rating"
+msgstr "评分"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Phone"
+msgstr "电话"
+
+msgid "Website"
+msgstr "网站"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Sort"
+msgstr "排序"
+
+msgid "View Details"
+msgstr "查看详情"
+
+msgid "Contact"
+msgstr "联系"
+
+msgid "Directions"
+msgstr "路线"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Add Review"
+msgstr "添加评价"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "Hours"
+msgstr "营业时间"
+
+msgid "Closed"
+msgstr "已关闭"
+
+msgid "Open"
+msgstr "营业中"
+
+msgid "Price Range"
+msgstr "价格范围"
+
+msgid "Features"
+msgstr "特色"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Products"
+msgstr "产品"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Profile"
+msgstr "个人资料"
+
+msgid "Logout"
+msgstr "退出登录"
+
+msgid "Login"
+msgstr "登录"
+
+msgid "Register"
+msgstr "注册"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "Map View"
+msgstr "地图视图"
+
+msgid "List View"
+msgstr "列表视图"
+
+msgid "Near Me"
+msgstr "附近"
+
+msgid "Popular"
+msgstr "热门"
+
+msgid "New"
+msgstr "最新"
+
+msgid "Top Rated"
+msgstr "高评分"
+
+msgid "Recommended"
+msgstr "推荐"
+
+msgid "Verified"
+msgstr "已验证"
+
+msgid "Trusted"
+msgstr "可信"
+
+msgid "Premium"
+msgstr "高级"
+
+msgid "Free"
+msgstr "免费"
+
+msgid "Book Now"
+msgstr "立即预订"
+
+msgid "Reserve"
+msgstr "预订"
+
+msgid "Order Online"
+msgstr "在线订购"
+
+msgid "Delivery"
+msgstr "配送"
+
+msgid "Takeout"
+msgstr "外卖"
+
+msgid "Dine-in"
+msgstr "堂食"
+
+msgid "Parking"
+msgstr "停车"
+
+msgid "WiFi"
+msgstr "无线网络"
+
+msgid "Accessibility"
+msgstr "无障碍"
+
+msgid "Pet Friendly"
+msgstr "宠物友好"
+
+msgid "Family Friendly"
+msgstr "家庭友好"
+
+msgid "Outdoor Seating"
+msgstr "户外座位"
+
+msgid "Air Conditioning"
+msgstr "空调"
+
+msgid "Heating"
+msgstr "暖气"
+
+msgid "Credit Card"
+msgstr "信用卡"
+
+msgid "Cash"
+msgstr "现金"
+
+msgid "Mobile Payment"
+msgstr "移动支付"
+
+msgid "Alipay"
+msgstr "支付宝"
+
+msgid "WeChat Pay"
+msgstr "微信支付"
+
+msgid "UnionPay"
+msgstr "银联"
+
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+msgid "Google Pay"
+msgstr "Google Pay"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Share Link"
+msgstr "分享链接"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Browse"
+msgstr "浏览"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Next"
+msgstr "下一步"
+
+msgid "Previous"
+msgstr "上一步"
+
+msgid "Finish"
+msgstr "完成"
+
+msgid "Loading"
+msgstr "加载中"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Maybe"
+msgstr "也许"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Resume"
+msgstr "恢复"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Upgrade"
+msgstr "升级"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Uninstall"
+msgstr "卸载"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Disable"
+msgstr "禁用"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Expand"
+msgstr "展开"
+
+msgid "Collapse"
+msgstr "折叠"
+
+msgid "Maximize"
+msgstr "最大化"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "Exit Fullscreen"
+msgstr "退出全屏"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "Sync"
+msgstr "同步"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Busy"
+msgstr "忙碌"
+
+msgid "Away"
+msgstr "离开"
+
+msgid "Invisible"
+msgstr "隐身"
+
+msgid "Visible"
+msgstr "可见"
+
+msgid "Public"
+msgstr "公开"
+
+msgid "Private"
+msgstr "私人"
+
+msgid "All"
+msgstr "全部"
+
+msgid "None"
+msgstr "无"
+
+msgid "Some"
+msgstr "一些"
+
+msgid "Most"
+msgstr "大多数"
+
+msgid "Few"
+msgstr "少数"
+
+msgid "Many"
+msgstr "许多"
+
+msgid "Several"
+msgstr "几个"
+
+msgid "One"
+msgstr "一"
+
+msgid "Two"
+msgstr "二"
+
+msgid "Three"
+msgstr "三"
+
+msgid "Four"
+msgstr "四"
+
+msgid "Five"
+msgstr "五"
+
+msgid "First"
+msgstr "第一"
+
+msgid "Second"
+msgstr "第二"
+
+msgid "Third"
+msgstr "第三"
+
+msgid "Last"
+msgstr "最后"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Tomorrow"
+msgstr "明天"
+
+msgid "This Week"
+msgstr "本周"
+
+msgid "Last Week"
+msgstr "上周"
+
+msgid "Next Week"
+msgstr "下周"
+
+msgid "This Month"
+msgstr "本月"
+
+msgid "Last Month"
+msgstr "上月"
+
+msgid "Next Month"
+msgstr "下月"
+
+msgid "This Year"
+msgstr "今年"
+
+msgid "Last Year"
+msgstr "去年"
+
+msgid "Next Year"
+msgstr "明年"
+
+msgid "Morning"
+msgstr "上午"
+
+msgid "Afternoon"
+msgstr "下午"
+
+msgid "Evening"
+msgstr "晚上"
+
+msgid "Night"
+msgstr "夜晚"
+
+msgid "Dawn"
+msgstr "黎明"
+
+msgid "Dusk"
+msgstr "黄昏"
+
+msgid "Noon"
+msgstr "中午"
+
+msgid "Midnight"
+msgstr "午夜"
+
+msgid "Spring"
+msgstr "春季"
+
+msgid "Summer"
+msgstr "夏季"
+
+msgid "Autumn"
+msgstr "秋季"
+
+msgid "Winter"
+msgstr "冬季"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "January"
+msgstr "一月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "December"
+msgstr "十二月"

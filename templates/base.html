@@ -1,0 +1,775 @@
+{% load i18n static international_tags %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% trans 'Discover and review local businesses' %}">
+    <title>{% block title %}{% trans 'Luma - Business Directory' %}{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts with Cultural Adaptation -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS with Ultra-Refined Design System -->
+    <style>
+        /* Cultural Font Loading */
+        {% if LANGUAGE_CODE == 'zh-hans' %}
+            * { font-family: 'Noto Sans SC', 'Inter', sans-serif; }
+        {% elif LANGUAGE_CODE == 'ru' %}
+            * { font-family: 'Roboto', 'Inter', sans-serif; }
+        {% elif LANGUAGE_CODE == 'ja' %}
+            * { font-family: 'Noto Sans JP', 'Inter', sans-serif; }
+        {% else %}
+            * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        {% endif %}
+        
+        :root {
+            /* Premium Color Palette - "Aura Global" Design System */
+            --primary-color: {% if cultural_preferences %}{{ cultural_preferences.primary_color }}{% else %}#6366F1{% endif %};
+            --primary-dark: #4F46E5;
+            --secondary-color: {% if cultural_preferences %}{{ cultural_preferences.secondary_color }}{% else %}#06B6D4{% endif %};
+            --accent-color: #8B5CF6;
+            --obsidian: #0F172A;
+            --slate-50: #F8FAFC;
+            --slate-100: #F1F5F9;
+            --slate-200: #E2E8F0;
+            --slate-300: #CBD5E1;
+            --slate-400: #94A3B8;
+            --slate-500: #64748B;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1E293B;
+            --slate-900: #0F172A;
+            
+            /* Spacing System */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-2xl: 32px;
+            --radius-full: 9999px;
+            
+            /* Shadow System - Layered & Elegant */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Utility Classes */
+        .primary-bg { background-color: var(--primary-color); }
+        .primary-text { color: var(--primary-color); }
+        .secondary-bg { background-color: var(--secondary-color); }
+        .secondary-text { color: var(--secondary-color); }
+        .gradient-primary { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); }
+        .gradient-text { 
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Ultra-Modern Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Sophisticated Animations */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Premium Hover Effects */
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.08);
+        }
+        
+        .hover-glow {
+            transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .ripple:active::after {
+            width: 400px;
+            height: 400px;
+        }
+        
+        /* Card Hover with 3D Effect */
+        .card-3d {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        /* Pulse Animation */
+        .pulse-subtle {
+            animation: pulseSubtle 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseSubtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Floating Animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Shimmer Effect */
+        .shimmer {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.4) 50%, 
+                rgba(255, 255, 255, 0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        /* Staggered Animation */
+        .stagger-item {
+            opacity: 0;
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+        .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+        .stagger-item:nth-child(7) { animation-delay: 0.7s; }
+        .stagger-item:nth-child(8) { animation-delay: 0.8s; }
+        .stagger-item:nth-child(9) { animation-delay: 0.9s; }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Selection Styling */
+        ::selection {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Focus States */
+        *:focus {
+            outline: none;
+        }
+        
+        *:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary-color);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Cultural Adaptations */
+        {% if cultural_preferences %}
+        {% if cultural_preferences.market == 'cn' %}
+        /* Chinese Market - Red/Gold accents for premium feel */
+        .cultural-accent {
+            background: linear-gradient(135deg, #DC2626, #F59E0B);
+        }
+        {% elif cultural_preferences.market == 'jp' %}
+        /* Japanese Market - Subtle Sakura pink accents */
+        .cultural-accent {
+            background: linear-gradient(135deg, #EC4899, #F472B6);
+        }
+        {% elif cultural_preferences.market == 'ru' %}
+        /* Russian Market - Blue/White elegance */
+        .cultural-accent {
+            background: linear-gradient(135deg, #3B82F6, #60A5FA);
+        }
+        {% else %}
+        /* Default - Premium Indigo/Cyan */
+        .cultural-accent {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        {% endif %}
+        {% endif %}
+        
+        /* Typography Enhancements */
+        .text-balance {
+            text-wrap: balance;
+        }
+        
+        .leading-relaxed {
+            line-height: 1.75;
+        }
+        
+        /* RTL Support */
+        [dir="rtl"] {
+            direction: rtl;
+        }
+        
+        [dir="rtl"] .ml-auto {
+            margin-right: auto;
+            margin-left: 0;
+        }
+        
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Premium Floating Navigation -->
+    <nav id="navbar" class="navbar-animate fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-[90%] max-w-7xl transition-all duration-300">
+        <div id="navbarGlass" class="glass px-4 sm:px-6 py-3 sm:py-4 rounded-full flex justify-between items-center shadow-lg transition-all duration-300">
+            <!-- Logo -->
+            <a href="{% url 'businesses:home' %}" class="flex items-center space-x-2 sm:space-x-3 hover:scale-110 transition-transform">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-primary rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-store text-white text-lg sm:text-xl"></i>
+                </div>
+                <span class="text-xl sm:text-2xl font-black gradient-text tracking-tight hidden sm:block">LUMA</span>
+            </a>
+            
+            <!-- Main Navigation -->
+            <div class="hidden md:flex items-center space-x-6 sm:space-x-8">
+                <a href="{% url 'businesses:home' %}" class="text-gray-500 hover:text-indigo-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                    {% trans "Home" %}
+                </a>
+                <a href="{% url 'businesses:list' %}" class="text-gray-500 hover:text-indigo-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                    {% trans "Businesses" %}
+                </a>
+                <a href="{% url 'businesses:categories' %}" class="text-gray-500 hover:text-indigo-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                    {% trans "Categories" %}
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'users:profile' %}" class="text-gray-500 hover:text-indigo-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                        {% trans "Profile" %}
+                    </a>
+                    {% if user.is_business_owner %}
+                        <a href="{% url 'business_dashboard' %}" class="text-gray-500 hover:text-indigo-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                            {% trans "Dashboard" %}
+                        </a>
+                    {% endif %}
+                    {% if user.is_superuser %}
+                        <a href="{% url 'backend:dashboard' %}" class="text-indigo-600 hover:text-indigo-800 font-bold transition-colors hover:scale-105 text-sm sm:text-base">
+                            <i class="fas fa-shield-alt mr-1"></i>{% trans "Admin" %}
+                        </a>
+                    {% endif %}
+                    <form action="{% url 'users:logout' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="text-gray-500 hover:text-red-600 font-medium transition-colors hover:scale-105 text-sm sm:text-base">
+                            {% trans "Logout" %}
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="text-gray-600 hover:text-indigo-600 font-semibold transition-colors hover:scale-105 text-sm sm:text-base">
+                        {% trans "Login" %}
+                    </a>
+                    <a href="{% url 'users:register' %}" class="px-4 sm:px-6 py-2 gradient-primary text-white rounded-full font-semibold hover:scale-105 ripple shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all text-sm sm:text-base">
+                        {% trans "Register" %}
+                    </a>
+                {% endif %}
+            </div>
+            
+            <!-- Right Side Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle p-2 sm:p-0" title="Toggle Dark Mode">
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative group hidden sm:block">
+                    <button class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors">
+                        <i class="fas fa-globe text-gray-600 text-sm sm:text-base"></i>
+                        <span class="text-xs sm:text-sm font-medium text-gray-700">{{ LANGUAGE_CODE|upper }}</span>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                        <form action="{% url 'international:set_language' %}" method="post" class="p-2">
+                            {% csrf_token %}
+                            {% for lang_code, lang_name in LANGUAGES %}
+                                <button type="submit" name="language" value="{{ lang_code }}" class="w-full text-left px-4 py-2 rounded-xl hover:bg-slate-100 transition-colors {% if LANGUAGE_CODE == lang_code %}bg-indigo-50 text-indigo-700{% endif %}">
+                                    {{ lang_name }}
+                                </button>
+                            {% endfor %}
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-bars text-lg sm:text-xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 glass rounded-2xl p-4 sm:p-6 shadow-xl">
+            <div class="flex flex-col space-y-3 sm:space-y-4">
+                <a href="{% url 'businesses:home' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                    {% trans "Home" %}
+                </a>
+                <a href="{% url 'businesses:list' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                    {% trans "Businesses" %}
+                </a>
+                <a href="{% url 'businesses:categories' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                    {% trans "Categories" %}
+                </a>
+                
+                <!-- Mobile Language Selector -->
+                <div class="border-t border-slate-200 pt-3 sm:pt-4">
+                    <p class="text-xs sm:text-sm font-semibold text-gray-600 mb-2">{% trans "Language" %}</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        {% for lang_code, lang_name in LANGUAGES %}
+                            <form action="{% url 'international:set_language' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" name="language" value="{{ lang_code }}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors text-xs sm:text-sm {% if LANGUAGE_CODE == lang_code %}bg-indigo-50 text-indigo-700 font-semibold{% endif %}">
+                                    {{ lang_name }}
+                                </button>
+                            </form>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                {% if user.is_authenticated %}
+                    <div class="border-t border-slate-200 pt-3 sm:pt-4">
+                        <a href="{% url 'users:profile' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                            {% trans "Profile" %}
+                        </a>
+                        {% if user.is_business_owner %}
+                            <a href="{% url 'business_dashboard' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                                {% trans "Dashboard" %}
+                            </a>
+                        {% endif %}
+                        {% if user.is_superuser %}
+                            <a href="{% url 'backend:dashboard' %}" class="text-indigo-600 hover:text-indigo-800 font-bold transition-colors py-2">
+                                <i class="fas fa-shield-alt mr-1"></i>{% trans "Admin" %}
+                            </a>
+                        {% endif %}
+                        <form action="{% url 'users:logout' %}" method="post" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="text-gray-700 hover:text-red-600 font-semibold transition-colors py-2">
+                                {% trans "Logout" %}
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="border-t border-slate-200 pt-3 sm:pt-4">
+                        <a href="{% url 'users:login' %}" class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors py-2">
+                            {% trans "Login" %}
+                        </a>
+                        <a href="{% url 'users:register' %}" class="w-full text-center px-4 sm:px-6 py-2 sm:py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple text-sm sm:text-base">
+                            {% trans "Register" %}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Messages -->
+    {% if messages %}
+        <div class="container mx-auto px-4 sm:px-6 py-4 mt-20 sm:mt-24">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} glass p-3 sm:p-4 rounded-lg mb-4 text-sm sm:text-base {% if message.tags == 'error' %}bg-red-100 text-red-700{% elif message.tags == 'success' %}bg-green-100 text-green-700{% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Premium Footer -->
+    <footer class="footer-animate text-white mt-12 sm:mt-20 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 rounded-full blur-3xl float"></div>
+        <div class="absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-gradient-to-tr from-purple-500/20 to-pink-500/20 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+                <!-- Company Info -->
+                <div class="slide-up">
+                    <div class="flex items-center space-x-2 sm:space-x-3 mb-4 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-14 sm:h-14 gradient-primary rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-store text-white text-lg sm:text-2xl"></i>
+                        </div>
+                        <span class="text-2xl sm:text-3xl font-black gradient-text">LUMA</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
+                        {% trans "Discover and review exceptional local businesses in your area with our premium global platform." %}
+                    </p>
+                    <div class="flex space-x-3 sm:space-x-4">
+                        <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all hover:scale-110">
+                            <i class="fab fa-facebook-f text-lg sm:text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all hover:scale-110">
+                            <i class="fab fa-twitter text-lg sm:text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all hover:scale-110">
+                            <i class="fab fa-instagram text-lg sm:text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all hover:scale-110">
+                            <i class="fab fa-linkedin-in text-lg sm:text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="slide-up" style="animation-delay: 0.1s;">
+                    <h3 class="text-lg sm:text-xl font-bold gradient-text mb-4 sm:mb-6">{% trans "Quick Links" %}</h3>
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li><a href="{% url 'users:login' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Login" %}</a></li>
+                        <li><a href="{% url 'users:register' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Register" %}</a></li>
+                        <li><a href="{% url 'businesses:categories' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Categories" %}</a></li>
+                        <li><a href="{% url 'businesses:list' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Businesses" %}</a></li>
+                    </ul>
+                </div>
+                
+                <!-- For Business -->
+                <div class="slide-up" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg sm:text-xl font-bold gradient-text mb-4 sm:mb-6">{% trans "For Business" %}</h3>
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li><a href="{% url 'businesses:home' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Home" %}</a></li>
+                        <li><a href="{% url 'businesses:list' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Businesses" %}</a></li>
+                        <li><a href="{% url 'businesses:categories' %}" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Categories" %}</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors footer-link text-sm sm:text-base">{% trans "Business Dashboard" %}</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="slide-up" style="animation-delay: 0.3s;">
+                    <h3 class="text-lg sm:text-xl font-bold gradient-text mb-4 sm:mb-6">{% trans "Newsletter" %}</h3>
+                    <p class="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">{% trans "Stay updated with our latest news and offers." %}</p>
+                    <form class="space-y-2 sm:space-y-3">
+                        <input type="email" placeholder="{% trans 'Enter your email' %}" class="w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all text-sm sm:text-base">
+                        <button type="submit" class="w-full px-4 sm:px-6 py-2 sm:py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple shadow-lg text-sm sm:text-base">
+                            {% trans "Subscribe" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 mt-8 sm:mt-12 pt-6 sm:pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
+                    <p class="text-gray-400 text-xs sm:text-sm text-center md:text-left">
+                        © 2026 Luma. {% trans "All rights reserved." %}
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-end space-x-4 sm:space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm footer-link">{% trans "Privacy Policy" %}</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm footer-link">{% trans "Terms of Service" %}</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors text-xs sm:text-sm footer-link">{% trans "Cookie Policy" %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Theme Toggle Script -->
+    <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    // Check for saved theme preference or default to light
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Add transition animation
+        html.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+        setTimeout(() => {
+            html.style.transition = '';
+        }, 300);
+    });
+    
+    // Navbar Scroll Effect - Ultra Professional
+    const navbar = document.getElementById('navbar');
+    const navbarGlass = document.getElementById('navbarGlass');
+    let lastScroll = 0;
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 50) {
+            navbar.classList.add('scrolled');
+            navbarGlass.style.background = 'rgba(255, 255, 255, 0.85)';
+            navbarGlass.style.backdropFilter = 'blur(12px)';
+            navbarGlass.style.webkitBackdropFilter = 'blur(12px)';
+            navbarGlass.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+            navbar.classList.remove('scrolled');
+            navbarGlass.style.background = '';
+            navbarGlass.style.backdropFilter = '';
+            navbarGlass.style.webkitBackdropFilter = '';
+            navbarGlass.style.boxShadow = '';
+        }
+        
+        lastScroll = currentScroll;
+    });
+    
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+        }
+    });
+    
+    // Cultural preferences loading
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load cultural preferences
+        fetch('{% url "international:cultural_preferences" %}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Apply cultural preferences
+                    const root = document.documentElement;
+                    root.style.setProperty('--primary-color', data.preferences.primary_color);
+                    root.style.setProperty('--secondary-color', data.preferences.secondary_color);
+                }
+            })
+            .catch(error => console.error('Error loading cultural preferences:', error));
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+    // Lazy loading for images
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.remove('lazy');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+    }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

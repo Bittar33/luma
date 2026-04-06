@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ business.name }} - Luma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-200/30 to-cyan-200/30 rounded-full blur-3xl float"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200/30 to-pink-200/30 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-12">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center space-x-2 text-sm text-gray-500 mb-8 slide-up">
+            <a href="{% url 'businesses:home' %}" class="hover:text-indigo-600 transition-colors font-medium">{% trans "Home" %}</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            {% if business.category %}
+                <a href="{% url 'businesses:category_detail' business.category.id %}" class="hover:text-indigo-600 transition-colors font-medium">{{ business.category.name }}</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+            {% endif %}
+            <span class="text-gray-900 font-semibold">{{ business.name }}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2">
+                <!-- Cover Image -->
+                {% if business.cover_image %}
+                    <div class="relative h-80 rounded-[32px] overflow-hidden mb-8 hover-glow card-3d slide-up">
+                        <img src="{{ business.cover_image.url }}" alt="{{ business.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <h1 class="text-4xl font-black text-white mb-2">{{ business.name }}</h1>
+                            {% if business.category %}
+                                <span class="inline-flex items-center px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm text-slate-900 font-medium">
+                                    <i class="fas fa-folder mr-2"></i>{{ business.category.name }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Business Info -->
+                <div class="glass rounded-[32px] p-8 mb-8 hover-glow card-3d slide-up" style="animation-delay: 0.1s;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            {% if not business.cover_image %}
+                                <h1 class="text-4xl font-black gradient-text mb-4">{{ business.name }}</h1>
+                            {% endif %}
+                            {% if business.description %}
+                                <p class="text-lg text-gray-600 leading-relaxed">{{ business.description }}</p>
+                            {% endif %}
+                        </div>
+                        <!-- Rating Badge -->
+                        {% if average_rating > 0 %}
+                            <div class="bg-gradient-to-r from-yellow-100 to-yellow-200 px-6 py-4 rounded-2xl text-center shadow-lg">
+                                <div class="flex text-yellow-500 justify-center text-2xl mb-1">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= average_rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="text-2xl font-black text-yellow-700">{{ average_rating|floatformat:1 }}</span>
+                                <p class="text-sm text-yellow-600 mt-1">{{ total_reviews }} {% trans "reviews" %}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {% if business.address %}
+                            <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl">
+                                <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">{% trans "Address" %}</p>
+                                    <p class="text-sm font-semibold text-gray-900">{{ business.address }}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if business.phone %}
+                            <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl">
+                                <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-phone text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">{% trans "Phone" %}</p>
+                                    <p class="text-sm font-semibold text-gray-900">{{ business.phone }}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if business.website %}
+                            <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl">
+                                <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-globe text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">{% trans "Website" %}</p>
+                                    <a href="{{ business.website }}" target="_blank" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700">{{ business.website }}</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="glass rounded-[32px] p-8 slide-up" style="animation-delay: 0.2s;">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-black gradient-text">{% trans "Reviews" %}</h2>
+                        {% if can_review %}
+                            <a href="{% url 'reviews:add' business.id %}" class="inline-flex items-center px-6 py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple shadow-lg">
+                                <i class="fas fa-pen mr-2"></i>{% trans "Write a Review" %}
+                            </a>
+                        {% endif %}
+                    </div>
+                    
+                    {% if reviews %}
+                        <div class="space-y-4">
+                            {% for review in reviews %}
+                                <div class="bg-white rounded-2xl p-6 shadow-sm hover-lift border border-slate-100 stagger-item">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-14 h-14 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-user text-slate-400 text-xl"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <div>
+                                                    <p class="font-bold text-slate-900">{{ review.user.get_full_name|default:review.user.username }}</p>
+                                                    <div class="flex items-center text-sm text-gray-500 mt-1">
+                                                        <div class="flex text-yellow-400 mr-3">
+                                                            {% for i in "12345" %}
+                                                                {% if forloop.counter <= review.rating %}
+                                                                    <i class="fas fa-star text-sm"></i>
+                                                                {% else %}
+                                                                    <i class="far fa-star text-sm"></i>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        </div>
+                                                        <span>{{ review.created_at|date:"M d, Y" }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% if review.comment %}
+                                                <p class="text-gray-600 leading-relaxed">{{ review.comment }}</p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if reviews.has_other_pages %}
+                            <div class="flex justify-center mt-8 space-x-2">
+                                {% if reviews.has_previous %}
+                                    <a href="?page={{ reviews.previous_page_number }}" class="px-6 py-3 bg-white border border-slate-200 rounded-xl font-medium hover:bg-slate-50 transition-colors">
+                                        <i class="fas fa-arrow-left mr-2"></i>{% trans "Previous" %}
+                                    </a>
+                                {% endif %}
+                                <span class="px-6 py-3 bg-slate-100 rounded-xl font-medium text-gray-700">
+                                    {% trans "Page" %} {{ reviews.number }} {% trans "of" %} {{ reviews.paginator.num_pages }}
+                                </span>
+                                {% if reviews.has_next %}
+                                    <a href="?page={{ reviews.next_page_number }}" class="px-6 py-3 gradient-primary text-white rounded-xl font-medium hover-scale ripple">
+                                        {% trans "Next" %}<i class="fas fa-arrow-right ml-2"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-12">
+                            <div class="w-24 h-24 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-comment-slash text-4xl text-slate-400"></i>
+                            </div>
+                            <p class="text-gray-500 text-lg">{% trans "No reviews yet. Be the first to review!" %}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Owner Info -->
+                <div class="glass rounded-[24px] p-6 mb-6 hover-glow card-3d slide-up" style="animation-delay: 0.3s;">
+                    <h3 class="text-xl font-bold gradient-text mb-4">{% trans "Business Owner" %}</h3>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">{{ business.owner.get_full_name|default:business.owner.username }}</p>
+                            <div class="flex items-center mt-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                <span class="text-sm text-gray-600">{% trans "Verified Owner" %}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ratings Breakdown -->
+                {% if total_reviews > 0 %}
+                    <div class="glass rounded-[24px] p-6 hover-glow card-3d slide-up" style="animation-delay: 0.4s;">
+                        <h3 class="text-xl font-bold gradient-text mb-6">{% trans "Ratings Breakdown" %}</h3>
+                        {% for rating in ratings_breakdown %}
+                            <div class="flex items-center mb-3">
+                                <span class="w-12 text-sm font-medium text-gray-600">{{ rating }} {% trans "stars" %}</span>
+                                <div class="flex-1 mx-4 bg-slate-100 rounded-full h-3 overflow-hidden">
+                                    {% widthratio ratings_breakdown|get_item:rating total_reviews 100 as percentage %}
+                                    <div class="h-3 rounded-full gradient-primary" style="width: {{ percentage|default:0 }}%;"></div>
+                                </div>
+                                <span class="w-8 text-sm font-bold text-gray-700 text-right">{{ ratings_breakdown|get_item:rating }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Quick Actions -->
+                <div class="glass rounded-[24px] p-6 mt-6 hover-glow card-3d slide-up" style="animation-delay: 0.5s;">
+                    <h3 class="text-xl font-bold gradient-text mb-4">{% trans "Quick Actions" %}</h3>
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-center px-4 py-3 gradient-primary text-white rounded-xl font-semibold hover-scale ripple">
+                            <i class="fas fa-heart mr-2"></i>{% trans "Add to Favorites" %}
+                        </button>
+                        <button class="w-full flex items-center justify-center px-4 py-3 bg-slate-100 text-slate-900 rounded-xl font-semibold hover:bg-slate-200 transition-colors">
+                            <i class="fas fa-share-alt mr-2"></i>{% trans "Share" %}
+                        </button>
+                        <button class="w-full flex items-center justify-center px-4 py-3 bg-slate-100 text-slate-900 rounded-xl font-semibold hover:bg-slate-200 transition-colors">
+                            <i class="fas fa-flag mr-2"></i>{% trans "Report" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends 'backend/dashboard.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Add User" %} - Luma{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar glass fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] overflow-y-auto lg:block hidden">
+        <div class="p-4">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <span class="sidebar-text text-xl font-bold gradient-text">{% trans "Admin" %}</span>
+            </div>
+            
+            <nav class="space-y-2">
+                <a href="{% url 'backend:dashboard' %}" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-slate-50 transition-colors">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span class="sidebar-text">{% trans "Dashboard" %}</span>
+                </a>
+                
+                <div class="sidebar-group">
+                    <button onclick="toggleSubmenu('usersSubmenu')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-users w-5"></i>
+                            <span class="sidebar-text">{% trans "Users" %}</span>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-text transition-transform" id="usersArrow"></i>
+                    </button>
+                    <div id="usersSubmenu" class="sidebar-submenu ml-8 mt-2 space-y-1">
+                        <a href="{% url 'backend:users' %}" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                            {% trans "All Users" %}
+                        </a>
+                        <a href="{% url 'backend:user_create' %}" class="block px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+                            {% trans "Add User" %}
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen">
+        <!-- Header -->
+        <header class="glass sticky top-20 z-30 px-6 py-4 mb-6">
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+                <div>
+                    <h1 class="text-2xl font-bold gradient-text">{% trans "Add New User" %}</h1>
+                    <p class="text-gray-500 text-sm">{% trans "Create a new user account" %}</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="px-6 pb-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="glass rounded-2xl p-8 shadow-lg">
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div>
+                            <h3 class="text-lg font-bold gradient-text mb-4">{% trans "Basic Information" %}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Username" %}</label>
+                                    <input type="text" name="username" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="{% trans 'Enter username' %}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Email" %}</label>
+                                    <input type="email" name="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="{% trans 'Enter email address' %}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Password -->
+                        <div>
+                            <h3 class="text-lg font-bold gradient-text mb-4">{% trans "Password" %}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Password" %}</label>
+                                    <input type="password" name="password" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="{% trans 'Enter password' %}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Confirm Password" %}</label>
+                                    <input type="password" name="confirm_password" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="{% trans 'Confirm password' %}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Role & Status -->
+                        <div>
+                            <h3 class="text-lg font-bold gradient-text mb-4">{% trans "Role & Status" %}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Role" %}</label>
+                                    <select name="role" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="user">{% trans "User" %}</option>
+                                        <option value="business_owner">{% trans "Business Owner" %}</option>
+                                        <option value="admin">{% trans "Admin" %}</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Status" %}</label>
+                                    <select name="is_active" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="true">{% trans "Active" %}</option>
+                                        <option value="false">{% trans "Inactive" %}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div>
+                            <h3 class="text-lg font-bold gradient-text mb-4">{% trans "Additional Information" %}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Phone Number" %}</label>
+                                    <input type="tel" name="phone_number" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="{% trans 'Enter phone number' %}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Profile Picture" %}</label>
+                                    <input type="file" name="profile_picture" accept="image/*" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center justify-end space-x-4 pt-6 border-t border-slate-200">
+                            <a href="{% url 'backend:users' %}" class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
+                                {% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="px-6 py-3 gradient-primary text-white rounded-xl font-semibold hover:scale-105 transition-transform shadow-lg shadow-indigo-500/30">
+                                {% trans "Create User" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
